@@ -1,0 +1,766 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — MEDVEX</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B0BEFE',
+        'light-on-secondary-container': '#3D4C83',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006C4A',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#85F8C4',
+        'light-on-success-container': '#002114',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button id="mobile-sidebar-open-btn" type="button" aria-label="Open navigation sidebar" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+
+        <a href="../medvex-dashboard/MedvexDashboard.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <div class="w-8 h-8 rounded-md bg-light-primary flex items-center justify-center shadow-sm" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.5 4.5C9.5 3.94772 9.94772 3.5 10.5 3.5H13.5C14.0523 3.5 14.5 3.94772 14.5 4.5V9.5H19.5C20.0523 9.5 20.5 9.94772 20.5 10.5V13.5C20.5 14.0523 20.0523 14.5 19.5 14.5H14.5V19.5C14.5 20.0523 14.0523 20.5 13.5 20.5H10.5C9.94772 20.5 9.5 20.0523 9.5 19.5V14.5H4.5C3.94772 14.5 3.5 14.0523 3.5 13.5V10.5C3.5 9.94772 3.94772 9.5 4.5 9.5H9.5V4.5Z" fill="#FFFFFF"></path>
+              <circle cx="18" cy="6" r="2" fill="#CAD3FF"></circle>
+            </svg>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tracking-tight hidden sm:inline">MEDVEX</span>
+        </a>
+      </div>
+
+      <!-- Global Search -->
+      <div class="relative flex-1 max-w-md mr-auto hidden sm:block">
+        <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" placeholder="Search settings, security controls, or integrations..." aria-label="Global search" class="w-full pl-9 pr-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+        <button id="notifications-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-error" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+        </button>
+
+        <div class="flex items-center gap-2 pl-2 border-l border-light-outline-variant">
+          <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">MS</div>
+          <div class="hidden lg:flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Marcus Sterling</span>
+            <span id="header-role-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">System Administrator</span>
+          </div>
+        </div>
+
+        <a href="../medvex-login/MedvexLogin.html" aria-label="Log out of MEDVEX" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span class="hidden xl:inline">Logout</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Body Shell -->
+    <div class="flex-1 flex relative">
+      <div id="sidebar-backdrop" class="hidden fixed inset-0 z-20 bg-light-scrim/30 lg:hidden" aria-hidden="true"></div>
+
+      <!-- Sidebar Navigation (15 MEDVEX Modules, Settings active) -->
+      <aside id="sidebar-nav" aria-label="Primary navigation" class="fixed lg:sticky top-16 left-0 z-20 w-64 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col py-gutter-md px-3 transition-transform duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div id="sidebar-header-row" class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-light-outline-variant">
+          <span class="sidebar-label font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Navigation</span>
+          <button id="sidebar-toggle-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span id="sidebar-toggle-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_open</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-1">
+          <a href="../medvex-dashboard/MedvexDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label">Dashboard</span>
+          </a>
+          <a href="../medvex-patient-list/MedvexPatientList.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span class="sidebar-label">Patients</span>
+          </a>
+          <a href="../medvex-appointments/AppointmentManagement.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            <span class="sidebar-label">Appointments</span>
+          </a>
+          <a href="../medvex-doctor-workspace/DoctorWorkspace.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">stethoscope</span>
+            <span class="sidebar-label">Doctor Portal</span>
+          </a>
+          <a href="../medvex-soap-notes/SoapNotes.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+            <span class="sidebar-label">Clinical Records</span>
+          </a>
+          <a href="../medvex-lab-imaging/LabImaging.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">biotech</span>
+            <span class="sidebar-label">Lab &amp; Imaging</span>
+          </a>
+          <a href="../medvex-eprescriptions/EPrescriptions.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">prescriptions</span>
+            <span class="sidebar-label">E-Prescriptions</span>
+          </a>
+          <a href="../medvex-inpatient/InpatientManagement.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bed</span>
+            <span class="sidebar-label">Inpatient Management</span>
+          </a>
+          <a href="#outpatient" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">medical_services</span>
+            <span class="sidebar-label">Outpatient Management</span>
+          </a>
+          <a href="../medvex-billing/BillingInsurance.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span class="sidebar-label">Billing &amp; Insurance</span>
+          </a>
+          <a href="#pharmacy" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_pharmacy</span>
+            <span class="sidebar-label">Pharmacy</span>
+          </a>
+          <a href="../medvex-reports/ReportsAnalytics.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span class="sidebar-label">Reports &amp; Analytics</span>
+          </a>
+          <a href="#integrations" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span class="sidebar-label">Integrations</span>
+          </a>
+          <a href="../medvex-user-management/UserManagement.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">manage_accounts</span>
+            <span class="sidebar-label">User Management</span>
+          </a>
+          <a href="Settings.html" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+            <span class="sidebar-label">Settings</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 min-w-0 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
+
+        <!-- Page Header -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-sm">
+          <div>
+            <nav aria-label="Breadcrumb" class="font-label text-label-sm text-light-on-surface-variant mb-1">
+              <a href="../medvex-dashboard/MedvexDashboard.html" class="hover:text-light-primary">Dashboard</a>
+              <span aria-hidden="true"> / </span>
+              <span class="text-light-on-surface">Settings</span>
+            </nav>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Settings</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">Manage application preferences and system configurations</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="role-preview-select" aria-label="Preview role-based settings access" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <option value="system_admin">Role: System Administrator</option>
+              <option value="hospital_admin">Role: Hospital Administrator</option>
+              <option value="doctor">Role: Doctor</option>
+              <option value="nurse">Role: Nurse</option>
+              <option value="receptionist">Role: Receptionist</option>
+              <option value="pharmacist">Role: Pharmacist</option>
+              <option value="lab_tech">Role: Lab Technician</option>
+              <option value="patient">Role: Patient</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Unsaved Changes Banner + Save Feedback -->
+        <div id="unsaved-banner" class="hidden rounded-md border border-light-outline-variant bg-light-warning-container text-light-on-warning-container px-4 py-2.5 flex flex-wrap items-center justify-between gap-2" role="status">
+          <div class="flex items-center gap-2 font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+            <span>You have unsaved configuration changes.</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="banner-discard-btn" type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">Discard</button>
+            <button id="banner-save-btn" type="button" class="px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Save Now</button>
+          </div>
+        </div>
+
+        <div id="save-feedback-banner" class="hidden rounded-md border border-light-outline-variant bg-light-success-container text-light-on-success-container px-4 py-2.5 flex items-center justify-between gap-3" role="status">
+          <div class="flex items-center gap-2 font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span id="save-feedback-text">Settings saved successfully and recorded in audit log.</span>
+          </div>
+          <button id="close-feedback-btn" type="button" aria-label="Dismiss feedback" class="font-label text-label-md hover:opacity-75">Dismiss</button>
+        </div>
+
+        <!-- Mobile Settings Category Menu -->
+        <div class="md:hidden">
+          <select id="mobile-settings-select" aria-label="Select settings category" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <option value="general">01. General Settings</option>
+            <option value="profile">02. Profile Settings</option>
+            <option value="account">03. Account Settings</option>
+            <option value="security">04. Security &amp; Privacy</option>
+            <option value="notifications">05. Notification Settings</option>
+            <option value="appearance">06. Appearance Settings</option>
+            <option value="users">07. User &amp; Role Settings</option>
+            <option value="integrations">08. Integration Settings</option>
+            <option value="ai">09. AI Configuration</option>
+            <option value="audit">10. Audit &amp; Activity</option>
+            <option value="backup">11. Backup &amp; Data Management</option>
+          </select>
+        </div>
+
+        <!-- Two-Column Settings Layout: Category Nav (3 cols) | Content Panel (9 cols) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-start">
+
+          <!-- Left-Side Settings Navigation Panel -->
+          <nav aria-label="Settings Categories" class="hidden md:flex md:col-span-4 lg:col-span-3 flex-col gap-1 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-2 shadow-sm">
+            <button type="button" data-sec="general" class="settings-nav-btn text-left px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">01. General Settings</button>
+            <button type="button" data-sec="profile" class="settings-nav-btn text-left px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">02. Profile Settings</button>
+            <button type="button" data-sec="account" class="settings-nav-btn text-left px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">03. Account Settings</button>
+            <button type="button" data-sec="security" class="settings-nav-btn text-left px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">04. Security &amp; Privacy</button>
+            <button type="button" data-sec="notifications" class="settings-nav-btn text-left px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">05. Notification Settings</button>
+            <button type="button" data-sec="appearance" class="settings-nav-btn text-left px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">06. Appearance Settings</button>
+            <button type="button" data-sec="users" data-admin="true" class="settings-nav-btn text-left px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">07. User &amp; Role Settings</button>
+            <button type="button" data-sec="integrations" data-admin="true" class="settings-nav-btn text-left px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">08. Integration Settings</button>
+            <button type="button" data-sec="ai" data-admin="true" class="settings-nav-btn text-left px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">09. AI Configuration</button>
+            <button type="button" data-sec="audit" data-admin="true" class="settings-nav-btn text-left px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">10. Audit &amp; Activity</button>
+            <button type="button" data-sec="backup" data-admin="true" class="settings-nav-btn text-left px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">11. Backup &amp; Data</button>
+          </nav>
+
+          <!-- Settings Content Area -->
+          <div class="md:col-span-8 lg:col-span-9 flex flex-col gap-gutter-md">
+
+            <!-- Permission Denied View (Shown for restricted categories under non-admin roles) -->
+            <section id="permission-denied-panel" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl text-center flex flex-col items-center gap-2 shadow-sm">
+              <span class="material-symbols-outlined text-[36px] text-light-error" aria-hidden="true">lock</span>
+              <h2 class="font-title text-title-md text-light-on-surface">Administrator Authorization Required</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-md">Your current role does not have permission to view or modify system-wide security, integration, AI, or backup configurations.</p>
+              <button id="back-to-profile-btn" type="button" class="mt-2 px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">Go to Profile Settings</button>
+            </section>
+
+            <!-- 01. General Settings -->
+            <section id="sec-general" class="settings-panel rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-4 shadow-sm">
+              <div class="border-b border-light-outline-variant pb-2">
+                <h2 class="font-title text-title-md text-light-on-surface">01. General Settings</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Organization identity, regional formats, and system-wide display defaults</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-body text-body-sm">
+                <div>
+                  <label for="gen-app-name" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Application Name</label>
+                  <input id="gen-app-name" type="text" value="MEDVEX HIMS" class="dirty-watch w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low focus:bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                </div>
+                <div>
+                  <label for="gen-org-name" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Hospital / Organization Name</label>
+                  <input id="gen-org-name" type="text" value="St. Jude Regional Medical Center" class="dirty-watch w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low focus:bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                </div>
+                <div>
+                  <label for="gen-contact" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Contact Email &amp; Phone</label>
+                  <input id="gen-contact" type="text" value="admin@medvex.org · +1 (555) 200-4400" class="dirty-watch w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low focus:bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                </div>
+                <div>
+                  <label for="gen-address" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Facility Address</label>
+                  <input id="gen-address" type="text" value="420 Medical Center Pkwy, Boston, MA" class="dirty-watch w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low focus:bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                </div>
+                <div>
+                  <label for="gen-timezone" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Time Zone</label>
+                  <select id="gen-timezone" class="dirty-watch w-full px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <option>America/New_York (EST, UTC-5)</option>
+                    <option>America/Chicago (CST, UTC-6)</option>
+                    <option>America/Los_Angeles (PST, UTC-8)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="gen-lang" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Language &amp; Regional Format</label>
+                  <select id="gen-lang" class="dirty-watch w-full px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <option>English (US) · MMM DD, YYYY · 12-hour</option>
+                    <option>English (UK) · DD/MM/YYYY · 24-hour</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-light-outline-variant">
+                <button type="button" class="reset-sec-btn px-3 py-1.5 rounded border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low">Reset to Default</button>
+                <button type="button" class="cancel-sec-btn px-3 py-1.5 rounded border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low">Cancel</button>
+                <button type="button" class="save-sec-btn px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Save Changes</button>
+              </div>
+            </section>
+
+            <!-- 02. Profile Settings -->
+            <section id="sec-profile" class="settings-panel hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-4 shadow-sm">
+              <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-2">
+                <div>
+                  <h2 class="font-title text-title-md text-light-on-surface">02. Profile Settings</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Manage your personal staff profile and contact information</p>
+                </div>
+                <button id="toggle-edit-profile-btn" type="button" class="px-3 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap">Edit Profile</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-body text-body-sm">
+                <div>
+                  <label for="prof-name" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Full Name</label>
+                  <input id="prof-name" type="text" value="Marcus Sterling" class="dirty-watch w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low focus:bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                </div>
+                <div>
+                  <label for="prof-email" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Email Address</label>
+                  <input id="prof-email" type="email" value="m.sterling@medvex.org" class="dirty-watch w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low focus:bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                </div>
+                <div>
+                  <label for="prof-phone" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Phone Number</label>
+                  <input id="prof-phone" type="tel" value="+1 (555) 234-8910" class="dirty-watch w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low focus:bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                </div>
+                <div>
+                  <label for="prof-title" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Job Title &amp; Department</label>
+                  <input id="prof-title" type="text" value="System Administrator · IT &amp; Compliance" class="dirty-watch w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low focus:bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                </div>
+              </div>
+              <div class="flex justify-end gap-2 pt-3 border-t border-light-outline-variant">
+                <button type="button" class="cancel-sec-btn px-3 py-1.5 rounded border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low">Cancel</button>
+                <button type="button" class="save-sec-btn px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Save Changes</button>
+              </div>
+            </section>
+
+            <!-- 03. Account Settings -->
+            <section id="sec-account" class="settings-panel hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-4 shadow-sm">
+              <div class="border-b border-light-outline-variant pb-2">
+                <h2 class="font-title text-title-md text-light-on-surface">03. Account Settings</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Account verification status, active sessions, and preferences</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-body text-body-sm">
+                <div class="rounded bg-light-surface-container-low p-3 flex items-center justify-between">
+                  <div>
+                    <span class="block text-light-on-surface-variant">Email Verification</span>
+                    <strong class="font-label text-label-md">m.sterling@medvex.org</strong>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Verified</span>
+                </div>
+                <div class="rounded bg-light-surface-container-low p-3 flex items-center justify-between">
+                  <div>
+                    <span class="block text-light-on-surface-variant">Active Sessions</span>
+                    <strong class="font-label text-label-md tabular-nums">2 authorized devices</strong>
+                  </div>
+                  <button type="button" class="save-sec-btn px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm">Sign Out Others</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 04. Security & Privacy -->
+            <section id="sec-security" class="settings-panel hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-4 shadow-sm">
+              <div class="border-b border-light-outline-variant pb-2">
+                <h2 class="font-title text-title-md text-light-on-surface">04. Security &amp; Privacy</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Multi-factor authentication, session timeout, and password updates</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-body text-body-sm">
+                <label class="rounded bg-light-surface-container-low p-3 flex items-center justify-between gap-2 cursor-pointer">
+                  <span>Multi-Factor Authentication (MFA)</span>
+                  <input type="checkbox" checked class="dirty-watch rounded border-light-outline text-light-primary">
+                </label>
+                <div>
+                  <label for="sec-timeout" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Session Timeout</label>
+                  <select id="sec-timeout" class="dirty-watch w-full px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <option>15 minutes (HIPAA Recommended)</option>
+                    <option>30 minutes</option>
+                    <option>60 minutes</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="sec-cur-pw" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Current Password</label>
+                  <input id="sec-cur-pw" type="password" placeholder="••••••••" class="dirty-watch w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                </div>
+                <div>
+                  <label for="sec-new-pw" class="block font-label text-label-sm text-light-on-surface-variant mb-1">New Password (min 12 chars)</label>
+                  <input id="sec-new-pw" type="password" placeholder="••••••••" class="dirty-watch w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                </div>
+              </div>
+              <div class="flex justify-end gap-2 pt-3 border-t border-light-outline-variant">
+                <button type="button" class="cancel-sec-btn px-3 py-1.5 rounded border border-light-outline-variant font-label text-label-md">Cancel</button>
+                <button type="button" class="save-sec-btn px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">Update Security Settings</button>
+              </div>
+            </section>
+
+            <!-- 05. Notification Settings -->
+            <section id="sec-notifications" class="settings-panel hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-4 shadow-sm">
+              <div class="border-b border-light-outline-variant pb-2">
+                <h2 class="font-title text-title-md text-light-on-surface">05. Notification Settings</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Configure In-app, Email, and SMS alerts across hospital workflows</p>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse font-body text-body-sm">
+                  <thead>
+                    <tr class="border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+                      <th class="py-2">Notification Category</th>
+                      <th class="py-2 text-center">In-App</th>
+                      <th class="py-2 text-center">Email</th>
+                      <th class="py-2 text-center">SMS</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr><td class="py-2 font-label text-label-md">Appointments &amp; Registrations</td><td class="text-center"><input type="checkbox" checked class="dirty-watch rounded border-light-outline text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="dirty-watch rounded border-light-outline text-light-primary"></td><td class="text-center"><input type="checkbox" class="dirty-watch rounded border-light-outline text-light-primary"></td></tr>
+                    <tr><td class="py-2 font-label text-label-md">Clinical &amp; Lab Results</td><td class="text-center"><input type="checkbox" checked class="dirty-watch rounded border-light-outline text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="dirty-watch rounded border-light-outline text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="dirty-watch rounded border-light-outline text-light-primary"></td></tr>
+                    <tr><td class="py-2 font-label text-label-md">Prescriptions &amp; Billing</td><td class="text-center"><input type="checkbox" checked class="dirty-watch rounded border-light-outline text-light-primary"></td><td class="text-center"><input type="checkbox" class="dirty-watch rounded border-light-outline text-light-primary"></td><td class="text-center"><input type="checkbox" class="dirty-watch rounded border-light-outline text-light-primary"></td></tr>
+                    <tr><td class="py-2 font-label text-label-md">System Announcements</td><td class="text-center"><input type="checkbox" checked class="dirty-watch rounded border-light-outline text-light-primary"></td><td class="text-center"><input type="checkbox" checked class="dirty-watch rounded border-light-outline text-light-primary"></td><td class="text-center"><input type="checkbox" class="dirty-watch rounded border-light-outline text-light-primary"></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="flex justify-end gap-2 pt-3 border-t border-light-outline-variant">
+                <button type="button" class="save-sec-btn px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">Save Preferences</button>
+              </div>
+            </section>
+
+            <!-- 06. Appearance Settings -->
+            <section id="sec-appearance" class="settings-panel hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-4 shadow-sm">
+              <div class="border-b border-light-outline-variant pb-2">
+                <h2 class="font-title text-title-md text-light-on-surface">06. Appearance Settings</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Theme mode, interface density, and sidebar display preferences</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-body text-body-sm">
+                <div>
+                  <label for="app-theme" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Theme Mode</label>
+                  <select id="app-theme" class="dirty-watch w-full px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <option>Light Mode (Default Clinical)</option>
+                    <option>Dark Mode</option>
+                    <option>System Default</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="app-density" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Interface Density</label>
+                  <select id="app-density" class="dirty-watch w-full px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <option>Comfortable (Default)</option>
+                    <option>Compact (High-Density Tables)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex justify-end gap-2 pt-3 border-t border-light-outline-variant">
+                <button type="button" class="save-sec-btn px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">Save Appearance</button>
+              </div>
+            </section>
+
+            <!-- 07. User & Role Settings -->
+            <section id="sec-users" class="settings-panel hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-4 shadow-sm">
+              <div class="border-b border-light-outline-variant pb-2">
+                <h2 class="font-title text-title-md text-light-on-surface">07. User &amp; Role Settings</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Staff onboarding defaults and direct shortcuts to User Management</p>
+              </div>
+              <div class="rounded bg-light-surface-container-low p-3 flex flex-wrap items-center justify-between gap-2 font-body text-body-sm">
+                <span>Manage 184 staff accounts, role assignments, and permission matrices.</span>
+                <a href="../medvex-user-management/UserManagement.html" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Open User Management</a>
+              </div>
+            </section>
+
+            <!-- 08. Integration Settings -->
+            <section id="sec-integrations" class="settings-panel hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-4 shadow-sm">
+              <div class="border-b border-light-outline-variant pb-2">
+                <h2 class="font-title text-title-md text-light-on-surface">08. Integration Settings</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">External EHR, Laboratory, Pharmacy, and Payment connectors (API secrets masked)</p>
+              </div>
+              <div class="flex flex-col gap-2 font-body text-body-sm">
+                <div class="rounded bg-light-surface-container-low p-3 flex items-center justify-between gap-2">
+                  <div><strong class="font-label text-label-md">HL7 FHIR EHR Bridge</strong><span class="block text-light-on-surface-variant">Key: ••••••••••••9F4A</span></div>
+                  <span class="px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Connected</span>
+                </div>
+                <div class="rounded bg-light-surface-container-low p-3 flex items-center justify-between gap-2">
+                  <div><strong class="font-label text-label-md">Quest Diagnostics Lab Link</strong><span class="block text-light-on-surface-variant">Key: ••••••••••••3C12</span></div>
+                  <span class="px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Connected</span>
+                </div>
+                <div class="rounded bg-light-surface-container-low p-3 flex items-center justify-between gap-2">
+                  <div><strong class="font-label text-label-md">External Payment Gateway</strong><span class="block text-light-on-surface-variant">Sandbox mode disabled</span></div>
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-sm">Disconnected</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- 09. AI Configuration -->
+            <section id="sec-ai" class="settings-panel hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-4 shadow-sm">
+              <div class="border-b border-light-outline-variant pb-2">
+                <h2 class="font-title text-title-md text-light-on-surface">09. AI Configuration</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Govern AI Assistant availability, audit logging, and mandatory clinician review</p>
+              </div>
+              <div class="flex flex-col gap-2.5 font-body text-body-sm">
+                <label class="rounded bg-light-surface-container-low p-3 flex items-center justify-between gap-2">
+                  <span>Enable MEDVEX AI Assistant in Clinical &amp; Analytics Modules</span>
+                  <input type="checkbox" checked class="dirty-watch rounded border-light-outline text-light-primary">
+                </label>
+                <label class="rounded bg-light-surface-container-low p-3 flex items-center justify-between gap-2">
+                  <span>Require Mandatory Clinician Review &amp; Approval on All AI Drafts</span>
+                  <input type="checkbox" checked disabled class="rounded border-light-outline text-light-primary opacity-75">
+                </label>
+                <p class="text-light-on-surface-variant">Clinical review enforcement cannot be disabled. All AI interactions are logged.</p>
+              </div>
+              <div class="flex justify-end gap-2 pt-3 border-t border-light-outline-variant">
+                <button type="button" class="save-sec-btn px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">Save AI Policy</button>
+              </div>
+            </section>
+
+            <!-- 10. Audit & Activity -->
+            <section id="sec-audit" class="settings-panel hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-3 shadow-sm">
+              <div class="border-b border-light-outline-variant pb-2">
+                <h2 class="font-title text-title-md text-light-on-surface">10. Audit &amp; Activity</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Recent configuration changes, login history, and security events</p>
+              </div>
+              <ul class="flex flex-col gap-2 font-body text-body-sm">
+                <li class="rounded bg-light-surface-container-low p-2.5 flex justify-between gap-2"><span><strong>Session Timeout Updated</strong> (15 min) · Marcus Sterling</span><span class="tabular-nums text-light-on-surface-variant">Dec 03, 09:10 AM</span></li>
+                <li class="rounded bg-light-surface-container-low p-2.5 flex justify-between gap-2"><span><strong>HL7 FHIR Token Rotated</strong> · System Admin</span><span class="tabular-nums text-light-on-surface-variant">Dec 01, 04:45 PM</span></li>
+              </ul>
+            </section>
+
+            <!-- 11. Backup & Data Management -->
+            <section id="sec-backup" class="settings-panel hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-4 shadow-sm">
+              <div class="border-b border-light-outline-variant pb-2">
+                <h2 class="font-title text-title-md text-light-on-surface">11. Backup &amp; Data Management</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Automated backup schedule configuration, retention policy, and recovery status</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-body text-body-sm">
+                <div class="rounded bg-light-surface-container-low p-3">
+                  <span class="block text-light-on-surface-variant">Last Verified Backup</span>
+                  <strong class="font-label text-label-md tabular-nums text-light-success">Dec 03, 2026 · 02:00 AM (Healthy)</strong>
+                </div>
+                <div>
+                  <label for="backup-retention" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Clinical Data Retention Policy</label>
+                  <select id="backup-retention" class="dirty-watch w-full px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <option>7 Years (HIPAA Standard)</option>
+                    <option>10 Years</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex justify-end gap-2 pt-3 border-t border-light-outline-variant">
+                <button type="button" class="save-sec-btn px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">Save Retention Policy</button>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar-nav');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const mobileOpenBtn = document.getElementById('mobile-sidebar-open-btn');
+      const toggleBtn = document.getElementById('sidebar-toggle-btn');
+      const toggleIcon = document.getElementById('sidebar-toggle-icon');
+
+      if (mobileOpenBtn && sidebar && backdrop) {
+        mobileOpenBtn.addEventListener('click', () => {
+          const isOpen = !sidebar.classList.contains('-translate-x-full');
+          sidebar.classList.toggle('-translate-x-full', isOpen);
+          backdrop.classList.toggle('hidden', isOpen);
+        });
+        backdrop.addEventListener('click', () => {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.classList.add('hidden');
+        });
+      }
+
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', () => {
+          const collapsed = sidebar.classList.toggle('w-64');
+          sidebar.classList.toggle('w-20', collapsed);
+          sidebar.querySelectorAll('.sidebar-label').forEach((el) => el.classList.toggle('hidden', collapsed));
+          if (toggleIcon) toggleIcon.textContent = collapsed ? 'menu' : 'menu_open';
+        });
+      }
+
+      const navBtns = document.querySelectorAll('.settings-nav-btn');
+      const panels = document.querySelectorAll('.settings-panel');
+      const deniedPanel = document.getElementById('permission-denied-panel');
+      const mobileSelect = document.getElementById('mobile-settings-select');
+      const roleSelect = document.getElementById('role-preview-select');
+      const headerRoleLabel = document.getElementById('header-role-label');
+      const unsavedBanner = document.getElementById('unsaved-banner');
+      const feedbackBanner = document.getElementById('save-feedback-banner');
+      const feedbackText = document.getElementById('save-feedback-text');
+
+      let currentSec = 'general';
+      let isAdmin = true;
+
+      function showSection(sec) {
+        currentSec = sec;
+        const btn = document.querySelector(`.settings-nav-btn[data-sec="${sec}"]`);
+        const requiresAdmin = btn && btn.dataset.admin === 'true';
+
+        navBtns.forEach((b) => {
+          const active = b.dataset.sec === sec;
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+          b.classList.toggle('hover:bg-light-surface-container-low', !active);
+        });
+        mobileSelect.value = sec;
+
+        panels.forEach((p) => p.classList.add('hidden'));
+        if (requiresAdmin && !isAdmin) {
+          deniedPanel.classList.remove('hidden');
+        } else {
+          deniedPanel.classList.add('hidden');
+          const target = document.getElementById(`sec-${sec}`);
+          if (target) target.classList.remove('hidden');
+        }
+      }
+
+      navBtns.forEach((b) => b.addEventListener('click', () => showSection(b.dataset.sec)));
+      mobileSelect.addEventListener('change', (e) => showSection(e.target.value));
+      document.getElementById('back-to-profile-btn').addEventListener('click', () => showSection('profile'));
+
+      const roleLabels = {
+        system_admin: ['System Administrator', true],
+        hospital_admin: ['Hospital Administrator', true],
+        doctor: ['Doctor', false],
+        nurse: ['Nurse', false],
+        receptionist: ['Receptionist', false],
+        pharmacist: ['Pharmacist', false],
+        lab_tech: ['Lab Technician', false],
+        patient: ['Patient', false]
+      };
+
+      roleSelect.addEventListener('change', (e) => {
+        const [label, adminAccess] = roleLabels[e.target.value];
+        headerRoleLabel.textContent = label;
+        isAdmin = adminAccess;
+        showSection(currentSec);
+      });
+
+      document.querySelectorAll('.dirty-watch').forEach((el) => {
+        el.addEventListener('change', () => unsavedBanner.classList.remove('hidden'));
+        el.addEventListener('input', () => unsavedBanner.classList.remove('hidden'));
+      });
+
+      function saveSettings(msg) {
+        unsavedBanner.classList.add('hidden');
+        feedbackText.textContent = msg || 'Settings saved successfully and recorded in audit log.';
+        feedbackBanner.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.save-sec-btn').forEach((btn) => {
+        btn.addEventListener('click', () => saveSettings());
+      });
+      document.getElementById('banner-save-btn').addEventListener('click', () => saveSettings());
+      document.getElementById('banner-discard-btn').addEventListener('click', () => unsavedBanner.classList.add('hidden'));
+      document.querySelectorAll('.cancel-sec-btn').forEach((btn) => {
+        btn.addEventListener('click', () => unsavedBanner.classList.add('hidden'));
+      });
+      document.querySelectorAll('.reset-sec-btn').forEach((btn) => {
+        btn.addEventListener('click', () => saveSettings('Section restored to default configuration.'));
+      });
+      document.getElementById('close-feedback-btn').addEventListener('click', () => feedbackBanner.classList.add('hidden'));
+    })();
+  </script>
+
+
+</body></html>

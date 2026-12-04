@@ -1,0 +1,1000 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Workspace — MEDVEX</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B0BEFE',
+        'light-on-secondary-container': '#3D4C83',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006C4A',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#85F8C4',
+        'light-on-success-container': '#002114',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <!-- Left: Mobile Menu Button + MEDVEX Logo -->
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button id="mobile-sidebar-open-btn" type="button" aria-label="Open navigation sidebar" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+
+        <a href="../medvex-dashboard/MedvexDashboard.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <div class="w-8 h-8 rounded-md bg-light-primary flex items-center justify-center shadow-sm" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.5 4.5C9.5 3.94772 9.94772 3.5 10.5 3.5H13.5C14.0523 3.5 14.5 3.94772 14.5 4.5V9.5H19.5C20.0523 9.5 20.5 9.94772 20.5 10.5V13.5C20.5 14.0523 20.0523 14.5 19.5 14.5H14.5V19.5C14.5 20.0523 14.0523 20.5 13.5 20.5H10.5C9.94772 20.5 9.5 20.0523 9.5 19.5V14.5H4.5C3.94772 14.5 3.5 14.0523 3.5 13.5V10.5C3.5 9.94772 3.94772 9.5 4.5 9.5H9.5V4.5Z" fill="#FFFFFF"></path>
+              <circle cx="18" cy="6" r="2" fill="#CAD3FF"></circle>
+            </svg>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tracking-tight hidden sm:inline">MEDVEX</span>
+        </a>
+      </div>
+
+      <!-- Global Patient Search -->
+      <div class="relative flex-1 max-w-md mr-auto hidden sm:block">
+        <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <input id="global-patient-search" type="search" placeholder="Global patient search (name, ID, MRN)..." aria-label="Global patient search" class="w-full pl-9 pr-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 transition-colors duration-state-change">
+      </div>
+
+      <!-- Right: Notifications, Help, Doctor Profile, Logout -->
+      <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+        <div class="relative">
+          <button id="notifications-btn" type="button" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-error" aria-hidden="true"></span>
+          </button>
+          <div id="notifications-dropdown" class="hidden absolute right-0 top-full mt-2 w-80 rounded-md border border-light-outline-variant bg-light-surface-container-lowest shadow-md p-3 z-40">
+            <div class="flex items-center justify-between pb-2 mb-2 border-b border-light-outline-variant">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Clinical Alerts</span>
+              <span class="font-label text-label-sm text-light-primary">2 New</span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <div class="p-2 rounded bg-light-error-container/60 text-light-on-error-container">
+                <div class="font-label text-label-md">Troponin I Result Ready</div>
+                <div class="font-body text-body-sm">Hannah Abbott (#MV-4821) · 0.08 ng/mL</div>
+              </div>
+              <div class="p-2 rounded bg-light-surface-container-low">
+                <div class="font-label text-label-md text-light-on-surface">Patient Checked In</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant">Marcus Chen (#MV-4818) waiting in Room 4B.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" aria-label="Help and clinical documentation guide" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+        </button>
+
+        <div class="flex items-center gap-2 pl-2 border-l border-light-outline-variant">
+          <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">EV</div>
+          <div class="hidden lg:flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Dr. Elena Vance</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cardiology · MD</span>
+          </div>
+        </div>
+
+        <a href="../medvex-login/MedvexLogin.html" aria-label="Log out of MEDVEX" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span class="hidden xl:inline">Logout</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Body Shell -->
+    <div class="flex-1 flex relative">
+      <div id="sidebar-backdrop" class="hidden fixed inset-0 z-20 bg-light-scrim/30 lg:hidden" aria-hidden="true"></div>
+
+      <!-- Sidebar Navigation (Permission-Scoped Doctor Modules) -->
+      <aside id="sidebar-nav" aria-label="Primary navigation" class="fixed lg:sticky top-16 left-0 z-20 w-64 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col py-gutter-md px-3 transition-transform duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div id="sidebar-header-row" class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-light-outline-variant">
+          <span class="sidebar-label font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Clinical Menu</span>
+          <button id="sidebar-toggle-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span id="sidebar-toggle-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_open</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-1">
+          <a href="../medvex-dashboard/MedvexDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label">Dashboard</span>
+          </a>
+          <a href="../medvex-patient-list/MedvexPatientList.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span class="sidebar-label">Patients</span>
+          </a>
+          <a href="../medvex-appointments/AppointmentManagement.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            <span class="sidebar-label">Appointments</span>
+          </a>
+          <a href="#doctor-workspace" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">stethoscope</span>
+            <span class="sidebar-label">Doctor Workspace</span>
+          </a>
+          <a href="#clinical-records" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+            <span class="sidebar-label">Clinical Records</span>
+          </a>
+          <a href="#lab-imaging" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">biotech</span>
+            <span class="sidebar-label">Lab &amp; Imaging</span>
+          </a>
+          <a href="#e-prescriptions" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">prescriptions</span>
+            <span class="sidebar-label">E-Prescriptions</span>
+          </a>
+          <a href="#inpatient" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bed</span>
+            <span class="sidebar-label">Inpatient Management</span>
+          </a>
+          <a href="#outpatient" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">medical_services</span>
+            <span class="sidebar-label">Outpatient Management</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span class="sidebar-label">Reports &amp; Analytics</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="sidebar-label">Settings</span>
+          </a>
+        </nav>
+
+        <div class="mt-auto pt-4 border-t border-light-outline-variant px-2">
+          <div class="sidebar-label flex items-center gap-2 text-light-on-surface-variant font-body text-body-sm">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">verified_user</span>
+            <span>Doctor Role Permissions</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Clinical Workspace -->
+      <main class="flex-1 min-w-0 p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+
+        <!-- Page Header -->
+        <section class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant">
+              <a href="../medvex-dashboard/MedvexDashboard.html" class="hover:text-light-primary">Dashboard</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-light-on-surface">Doctor Workspace</span>
+            </nav>
+            <div class="flex flex-wrap items-center gap-3">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-md sm:text-headline-lg text-light-on-surface">Doctor Workspace</h1>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Cardiology Department</span>
+              <button id="availability-toggle-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="w-2 h-2 rounded-full bg-light-success" aria-hidden="true"></span>
+                <span id="availability-label">Available · In Clinic</span>
+              </button>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">Welcome back, Dr. Elena Vance · Thursday, Dec 3, 2026</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <label for="workspace-state-select" class="sr-only">Workspace state preview</label>
+            <select id="workspace-state-select" aria-label="Workspace state preview" class="pl-3 pr-8 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20">
+              <option value="default">State: Default</option>
+              <option value="loading">State: Loading</option>
+              <option value="empty">State: Empty Queue</option>
+              <option value="error">State: Error</option>
+            </select>
+
+            <button id="toggle-ai-panel-btn" type="button" aria-expanded="true" class="inline-flex items-center gap-2 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">auto_awesome</span>
+              <span id="toggle-ai-label">AI Assistant</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Doctor Dashboard Overview (4 KPI Summary Cards) -->
+        <section aria-label="Doctor dashboard overview" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between gap-2 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Today&#39;s Appointments</span>
+              <span class="w-8 h-8 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_note</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-headline text-headline-md text-light-on-surface tabular-nums">8</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">2 remaining</span>
+            </div>
+          </article>
+
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between gap-2 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Waiting Patients</span>
+              <span class="w-8 h-8 rounded bg-light-warning-container text-light-on-warning-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hourglass_top</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-headline text-headline-md text-light-on-surface tabular-nums">3</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">1 checked in</span>
+            </div>
+          </article>
+
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between gap-2 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Completed Consultations</span>
+              <span class="w-8 h-8 rounded bg-light-success-container text-light-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">task_alt</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-headline text-headline-md text-light-on-surface tabular-nums">4</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">On schedule</span>
+            </div>
+          </article>
+
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between gap-2 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Pending Clinical Notes</span>
+              <span class="w-8 h-8 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-headline text-headline-md text-light-on-surface tabular-nums">2</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">1 AI draft</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Loading State -->
+        <section id="workspace-loading" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-4" aria-busy="true">
+          <div class="h-6 w-56 rounded bg-light-surface-container animate-pulse"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+            <div class="lg:col-span-4 h-64 rounded bg-light-surface-container-low animate-pulse"></div>
+            <div class="lg:col-span-5 h-64 rounded bg-light-surface-container-low animate-pulse"></div>
+            <div class="lg:col-span-3 h-64 rounded bg-light-surface-container-low animate-pulse"></div>
+          </div>
+        </section>
+
+        <!-- Error State -->
+        <section id="workspace-error" class="hidden rounded-md border border-light-error bg-light-error-container/40 p-gutter-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[24px] text-light-error shrink-0" aria-hidden="true">error</span>
+            <div>
+              <h2 class="font-title text-title-md text-light-on-error-container">Unable to sync clinical schedule</h2>
+              <p class="font-body text-body-md text-light-on-error-container">Temporary connection issue with the EHR appointment service. Patient records remain protected.</p>
+            </div>
+          </div>
+          <button id="retry-workspace-btn" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg shrink-0">Retry Sync</button>
+        </section>
+
+        <!-- Default Active Workspace: Left Queue + Center Clinical Workspace + Right AI Assistant -->
+        <div id="workspace-main-grid" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-md items-start">
+
+          <!-- LEFT: Today's Appointment Queue -->
+          <section aria-label="Today&#39;s appointment queue" class="xl:col-span-4 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Today&#39;s Queue</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Select a patient to review or consult</p>
+              </div>
+              <span id="queue-count-badge" class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">5 patients</span>
+            </div>
+
+            <!-- Queue Search & Status Filter -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-2">
+              <div class="relative">
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="queue-search-input" type="search" placeholder="Filter queue by name or ID..." aria-label="Filter appointment queue" class="w-full pl-8 pr-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              </div>
+              <select id="queue-status-filter" aria-label="Filter by appointment status" class="w-full px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <option value="all">All Statuses</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Checked In">Checked In</option>
+                <option value="Waiting">Waiting</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+
+            <!-- Queue Empty State -->
+            <div id="queue-empty-state" class="hidden py-8 px-4 text-center flex flex-col items-center gap-2 rounded border border-dashed border-light-outline-variant bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[28px] text-light-on-surface-variant" aria-hidden="true">event_busy</span>
+              <p class="font-title text-title-md text-light-on-surface">No appointments in queue</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">No scheduled consultations match the current filter.</p>
+            </div>
+
+            <!-- Structured Appointment Queue Table / Cards -->
+            <div id="queue-table-wrapper" class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+                    <th class="py-2 pr-1 font-medium whitespace-nowrap">Time</th>
+                    <th class="py-2 px-1 font-medium">Patient</th>
+                    <th class="py-2 px-1 font-medium whitespace-nowrap">Status</th>
+                    <th class="py-2 pl-1 text-right font-medium whitespace-nowrap">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="queue-tbody" class="divide-y divide-light-outline-variant font-body text-body-sm">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- CENTER: Patient Information Panel + Clinical Workspace -->
+          <section id="center-clinical-column" aria-label="Patient information and clinical workspace" class="xl:col-span-5 flex flex-col gap-gutter-md">
+
+            <!-- Consultation Workflow Progress Bar -->
+            <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-label text-label-md text-light-on-surface-variant">Consultation Workflow</span>
+                  <span id="workflow-status-pill" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">In Progress</span>
+                </div>
+                <span id="doc-status-pill" class="px-2 py-0.5 rounded bg-light-warning-container text-light-on-warning-container font-label text-label-sm">Notes Draft · Pending Review</span>
+              </div>
+              <div class="grid grid-cols-5 gap-1.5 text-center font-label text-label-sm">
+                <div class="py-1 px-1 rounded bg-light-success-container text-light-on-success-container">1. Queue</div>
+                <div class="py-1 px-1 rounded bg-light-success-container text-light-on-success-container">2. Review</div>
+                <div id="wf-step-consult" class="py-1 px-1 rounded bg-light-primary text-light-on-primary">3. Consult</div>
+                <div id="wf-step-docs" class="py-1 px-1 rounded bg-light-surface-container text-light-on-surface-variant">4. Notes</div>
+                <div id="wf-step-done" class="py-1 px-1 rounded bg-light-surface-container text-light-on-surface-variant">5. Done</div>
+              </div>
+            </div>
+
+            <!-- Patient Information Panel -->
+            <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
+              <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+                <div class="flex items-center gap-3">
+                  <div id="pt-initials" class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-title text-title-md shrink-0">HA</div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h2 id="pt-name" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Hannah Abbott</h2>
+                      <span id="pt-id" class="px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">#MV-4821</span>
+                    </div>
+                    <p id="pt-demographics" class="font-body text-body-sm text-light-on-surface-variant text-balance">34 yrs · Female · Blood Group: O+ · +1 (555) 204-8812</p>
+                  </div>
+                </div>
+                <a href="../medvex-patient-profile/MedvexPatientProfile.html" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-md hover:bg-light-surface-container-low">
+                  <span>View Profile</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+
+              <!-- Clinical Alerts (Confirmed vs Unverified clearly separated) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="p-2.5 rounded border border-light-error/30 bg-light-error-container/60 text-light-on-error-container flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-error shrink-0 mt-0.5" aria-hidden="true">warning</span>
+                  <div class="font-body text-body-sm">
+                    <div class="font-label text-label-md">Confirmed Allergy</div>
+                    <div id="pt-confirmed-allergy">Penicillin (Moderate rash)</div>
+                  </div>
+                </div>
+                <div class="p-2.5 rounded border border-light-warning/30 bg-light-warning-container/60 text-light-on-warning-container flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-warning shrink-0 mt-0.5" aria-hidden="true">help_outline</span>
+                  <div class="font-body text-body-sm">
+                    <div class="font-label text-label-md">Unverified Report</div>
+                    <div id="pt-unverified-allergy">Latex (patient-reported, unconfirmed)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Clinical Overview Summary -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 font-body text-body-sm">
+                <div class="p-2.5 rounded bg-light-surface-container-low">
+                  <div class="font-label text-label-sm text-light-on-surface-variant">Conditions &amp; History</div>
+                  <div id="pt-conditions" class="text-light-on-surface mt-0.5">Intermittent Hypertension · Palpitations workup</div>
+                </div>
+                <div class="p-2.5 rounded bg-light-surface-container-low">
+                  <div class="font-label text-label-sm text-light-on-surface-variant">Current Medications</div>
+                  <div id="pt-meds" class="text-light-on-surface mt-0.5">Lisinopril 10 mg daily · Last visit: Nov 12, 2026</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Clinical Workspace Tabs: Current Encounter / Patient History / Clinical Documentation -->
+            <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-2">
+                <div role="tablist" aria-label="Clinical workspace sections" class="flex flex-wrap items-center gap-1">
+                  <button type="button" role="tab" aria-selected="true" data-ws-tab="encounter" class="ws-tab px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">Current Encounter</button>
+                  <button type="button" role="tab" aria-selected="false" data-ws-tab="history" class="ws-tab px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">Patient History</button>
+                  <button type="button" role="tab" aria-selected="false" data-ws-tab="documentation" class="ws-tab px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">Clinical Documentation</button>
+                </div>
+                <button id="start-consult-btn" type="button" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">Start Consultation</button>
+              </div>
+
+              <!-- Tab 1: Current Encounter -->
+              <div id="ws-panel-encounter" class="ws-panel flex flex-col gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-body text-body-sm">
+                  <div class="p-3 rounded bg-light-surface-container-low">
+                    <div class="font-label text-label-sm text-light-on-surface-variant">Appointment &amp; Date</div>
+                    <div id="enc-details" class="font-label text-label-lg text-light-on-surface mt-0.5">#APT-1046 · Dec 03, 2026 · 10:00 AM</div>
+                  </div>
+                  <div class="p-3 rounded bg-light-surface-container-low">
+                    <div class="font-label text-label-sm text-light-on-surface-variant">Assigned Doctor &amp; Status</div>
+                    <div id="enc-status" class="font-label text-label-lg text-light-on-surface mt-0.5">Dr. Elena Vance · In Progress</div>
+                  </div>
+                </div>
+                <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-lowest">
+                  <div class="font-label text-label-sm text-light-on-surface-variant">Reason for Visit</div>
+                  <p id="enc-reason" class="font-body text-body-md text-light-on-surface mt-1">Follow-up for intermittent palpitations and elevated Troponin I lab workup.</p>
+                </div>
+              </div>
+
+              <!-- Tab 2: Patient History -->
+              <div id="ws-panel-history" class="ws-panel hidden flex flex-col gap-2.5 font-body text-body-sm">
+                <div class="p-3 rounded bg-light-surface-container-low flex items-start justify-between gap-2">
+                  <div>
+                    <div class="font-label text-label-md text-light-on-surface">Outpatient Cardiology Consult · Nov 12, 2026</div>
+                    <div class="text-light-on-surface-variant mt-0.5">Diagnosis: Mild intermittent hypertension · Plan: Continue Lisinopril 10 mg</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm shrink-0">Signed</span>
+                </div>
+                <div class="p-3 rounded bg-light-surface-container-low flex items-start justify-between gap-2">
+                  <div>
+                    <div class="font-label text-label-md text-light-on-surface">Lab Result #LAB-904 · Dec 03, 2026</div>
+                    <div class="text-light-on-surface-variant mt-0.5">Troponin I: 0.08 ng/mL (Elevated) · CBC &amp; Electrolytes within normal range</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-light-warning-container text-light-on-warning-container font-label text-label-sm shrink-0">Review</span>
+                </div>
+              </div>
+
+              <!-- Tab 3: Clinical Documentation (Routes to UI-009 SOAP Notes) -->
+              <div id="ws-panel-documentation" class="ws-panel hidden flex flex-col gap-3">
+                <p class="font-body text-body-sm text-light-on-surface-variant">Structured clinical documentation sections (opens full SOAP workflow in UI-009):</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-label text-label-md">
+                  <div class="p-2 rounded border border-light-outline-variant bg-light-surface-container-low">Chief Complaint</div>
+                  <div class="p-2 rounded border border-light-outline-variant bg-light-surface-container-low">History of Present Illness</div>
+                  <div class="p-2 rounded border border-light-outline-variant bg-light-surface-container-low">Review of Systems</div>
+                  <div class="p-2 rounded border border-light-outline-variant bg-light-surface-container-low">Physical Examination</div>
+                  <div class="p-2 rounded border border-light-outline-variant bg-light-surface-container-low">Vital Signs</div>
+                  <div class="p-2 rounded border border-light-outline-variant bg-light-surface-container-low">Assessment &amp; Plan</div>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Complete SOAP workflow handled in UI-009</span>
+                  <button type="button" data-action-route="UI-009 — SOAP Notes" class="clinical-route-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">clinical_notes</span>
+                    <span>Open UI-009 — SOAP Notes</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Clinical Actions Bar -->
+              <div class="pt-3 border-t border-light-outline-variant flex flex-wrap items-center gap-2">
+                <button type="button" data-action-route="UI-009 — SOAP Notes" class="clinical-route-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">note_add</span>
+                  <span>Add Clinical Notes</span>
+                </button>
+                <button type="button" data-action-route="UI-010 — E-Prescriptions" class="clinical-route-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">prescriptions</span>
+                  <span>Create Prescription</span>
+                </button>
+                <button type="button" data-action-route="UI-011 — Lab &amp; Imaging" class="clinical-route-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">biotech</span>
+                  <span>Request Lab Test</span>
+                </button>
+                <button type="button" data-action-route="UI-011 — Lab &amp; Imaging" class="clinical-route-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">radiology</span>
+                  <span>Request Imaging</span>
+                </button>
+                <button id="complete-consult-btn" type="button" class="ml-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-light-success text-light-on-success font-label text-label-md hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                  <span>Complete Consultation</span>
+                </button>
+              </div>
+            </article>
+          </section>
+
+          <!-- RIGHT: Optional AI Clinical Assistant Panel -->
+          <aside id="ai-assistant-panel" aria-label="AI Clinical Assistant" class="xl:col-span-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
+            <div class="flex flex-col gap-1.5 pb-2 border-b border-light-outline-variant">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">auto_awesome</span>
+                  <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">AI Clinical Assistant</h2>
+                </div>
+                <button id="close-ai-panel-btn" type="button" aria-label="Collapse AI assistant" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant hover:bg-light-surface-container-low shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+              <span class="inline-block self-start px-2 py-0.5 rounded bg-light-warning-container text-light-on-warning-container font-label text-label-sm">AI Draft · Clinician Review Required</span>
+            </div>
+
+            <!-- AI Summary with Source Citations -->
+            <div class="p-3 rounded bg-light-surface-container-low flex flex-col gap-2">
+              <div class="font-label text-label-md text-light-on-surface">History Summary (Draft)</div>
+              <p id="ai-summary-text" class="font-body text-body-sm text-light-on-surface text-pretty">
+                Prior outpatient note documents mild intermittent hypertension on Lisinopril 10 mg. Today&#39;s lab shows elevated Troponin I; clinical correlation required.
+              </p>
+              <div class="font-body text-body-sm text-light-on-surface-variant">
+                Sources: Encounter #ENC-902 (Nov 12, 2026) · Lab #LAB-904 (Dec 03, 2026)
+              </div>
+            </div>
+
+            <!-- Missing Documentation & Uncertainty -->
+            <div class="flex flex-col gap-1.5">
+              <div class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Missing Documentation</div>
+              <div class="p-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-sm text-light-on-surface flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px] text-light-warning shrink-0" aria-hidden="true">info</span>
+                <span>Tetanus booster date not recorded</span>
+              </div>
+              <div class="p-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-sm text-light-on-surface flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px] text-light-warning shrink-0" aria-hidden="true">help</span>
+                <span>Latex allergy unverified (confirm with patient)</span>
+              </div>
+            </div>
+
+            <!-- Suggested Questions (Not Diagnoses) -->
+            <div class="flex flex-col gap-1.5">
+              <div class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Suggested Questions</div>
+              <ul class="list-disc pl-4 font-body text-body-sm text-light-on-surface-variant flex flex-col gap-1">
+                <li>Duration and triggers of recent palpitations?</li>
+                <li>Any exertional dyspnea or orthopnea?</li>
+                <li>Medication adherence to Lisinopril 10 mg?</li>
+              </ul>
+            </div>
+
+            <!-- Draft Clinical Note Approval & Audit Trail -->
+            <div class="pt-2 border-t border-light-outline-variant flex flex-col gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="ai-draft-status" class="font-label text-label-sm text-light-warning">Status: Draft (Unapproved)</span>
+                <button id="approve-ai-draft-btn" type="button" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container shrink-0 whitespace-nowrap">Approve Draft</button>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">AI cannot autonomously approve notes or submit prescriptions.</p>
+              <div id="ai-audit-log" class="p-2 rounded bg-light-surface-container-low font-body text-body-sm text-light-on-surface-variant">
+                Audit: Draft generated 10:02 AM · Awaiting Dr. Elena Vance review.
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Complete Consultation Confirmation Dialog -->
+  <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" class="hidden fixed inset-0 z-50 bg-light-scrim/40 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-lg flex flex-col gap-4">
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-[24px] text-light-primary shrink-0" aria-hidden="true">task_alt</span>
+        <div>
+          <h3 id="confirm-modal-title" class="font-title text-title-lg text-light-on-surface">Complete Consultation?</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1">Confirm that clinical findings, documentation review, and follow-up orders for <strong id="modal-patient-name">Hannah Abbott</strong> are complete.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-light-outline-variant">
+        <button id="cancel-complete-btn" type="button" class="px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">Cancel</button>
+        <button id="confirm-complete-btn" type="button" class="px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Confirm &amp; Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Route / Action Toast -->
+  <div id="action-toast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 rounded-md border border-light-outline-variant bg-light-inverse-surface text-light-inverse-on-surface px-4 py-2.5 shadow-lg font-label text-label-md"></div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar-nav');
+      const sidebarToggle = document.getElementById('sidebar-toggle-btn');
+      const sidebarToggleIcon = document.getElementById('sidebar-toggle-icon');
+      const sidebarHeaderRow = document.getElementById('sidebar-header-row');
+      const mobileSidebarOpenBtn = document.getElementById('mobile-sidebar-open-btn');
+      const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+      const sidebarLabels = document.querySelectorAll('.sidebar-label');
+
+      let desktopCollapsed = false;
+      function toggleSidebar() {
+        const isDesktop = window.innerWidth >= 1024;
+        if (isDesktop) {
+          desktopCollapsed = !desktopCollapsed;
+          sidebar.classList.toggle('w-64', !desktopCollapsed);
+          sidebar.classList.toggle('w-16', desktopCollapsed);
+          if (sidebarHeaderRow) {
+            sidebarHeaderRow.classList.toggle('justify-between', !desktopCollapsed);
+            sidebarHeaderRow.classList.toggle('justify-center', desktopCollapsed);
+          }
+          sidebarLabels.forEach(function (el) {
+            el.classList.toggle('hidden', desktopCollapsed);
+          });
+          if (sidebarToggleIcon) {
+            sidebarToggleIcon.textContent = desktopCollapsed ? 'menu' : 'menu_open';
+          }
+          sidebarToggle.setAttribute('aria-expanded', String(!desktopCollapsed));
+          sidebarToggle.setAttribute('aria-label', desktopCollapsed ? 'Expand sidebar' : 'Collapse sidebar');
+        } else {
+          const isOpen = !sidebar.classList.contains('-translate-x-full');
+          sidebar.classList.toggle('-translate-x-full', isOpen);
+          sidebarBackdrop.classList.toggle('hidden', isOpen);
+          sidebarToggle.setAttribute('aria-expanded', String(!isOpen));
+          if (mobileSidebarOpenBtn) {
+            mobileSidebarOpenBtn.setAttribute('aria-expanded', String(!isOpen));
+          }
+        }
+      }
+      sidebarToggle.addEventListener('click', toggleSidebar);
+      if (mobileSidebarOpenBtn) mobileSidebarOpenBtn.addEventListener('click', toggleSidebar);
+      sidebarBackdrop.addEventListener('click', function () {
+        sidebar.classList.add('-translate-x-full');
+        sidebarBackdrop.classList.add('hidden');
+      });
+
+      // Notifications dropdown
+      const notifBtn = document.getElementById('notifications-btn');
+      const notifDropdown = document.getElementById('notifications-dropdown');
+      notifBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        notifDropdown.classList.toggle('hidden');
+      });
+      document.addEventListener('click', function (e) {
+        if (!notifDropdown.contains(e.target) && e.target !== notifBtn) {
+          notifDropdown.classList.add('hidden');
+        }
+      });
+
+      // Availability status cycle
+      const availBtn = document.getElementById('availability-toggle-btn');
+      const availLabel = document.getElementById('availability-label');
+      const availStates = ['Available · In Clinic', 'In Consultation', 'On Break'];
+      let availIdx = 0;
+      availBtn.addEventListener('click', function () {
+        availIdx = (availIdx + 1) % availStates.length;
+        availLabel.textContent = availStates[availIdx];
+      });
+
+      // AI Assistant panel toggle
+      const aiPanel = document.getElementById('ai-assistant-panel');
+      const centerCol = document.getElementById('center-clinical-column');
+      const toggleAiBtn = document.getElementById('toggle-ai-panel-btn');
+      const closeAiBtn = document.getElementById('close-ai-panel-btn');
+      function setAiVisible(visible) {
+        aiPanel.classList.toggle('hidden', !visible);
+        centerCol.classList.toggle('xl:col-span-5', visible);
+        centerCol.classList.toggle('xl:col-span-8', !visible);
+        toggleAiBtn.setAttribute('aria-expanded', String(visible));
+      }
+      toggleAiBtn.addEventListener('click', function () {
+        setAiVisible(aiPanel.classList.contains('hidden'));
+      });
+      closeAiBtn.addEventListener('click', function () {
+        setAiVisible(false);
+      });
+
+      // Queue data & selection
+      const appointments = [
+        {
+          id: 'APT-1046', time: '10:00 AM', name: 'Hannah Abbott', initials: 'HA', pid: '#MV-4821',
+          type: 'Follow-up', reason: 'Palpitations & elevated Troponin I', status: 'In Progress',
+          demo: '34 yrs · Female · Blood Group: O+ · +1 (555) 204-8812',
+          confirmedAllergy: 'Penicillin (Moderate rash)', unverifiedAllergy: 'Latex (patient-reported, unconfirmed)',
+          conditions: 'Intermittent Hypertension · Palpitations workup',
+          meds: 'Lisinopril 10 mg daily · Last visit: Nov 12, 2026'
+        },
+        {
+          id: 'APT-1047', time: '10:30 AM', name: 'Marcus Chen', initials: 'MC', pid: '#MV-4818',
+          type: 'Consultation', reason: 'Chest tightness on exertion', status: 'Checked In',
+          demo: '62 yrs · Male · Blood Group: A+ · +1 (555) 748-1190',
+          confirmedAllergy: 'No known drug allergies', unverifiedAllergy: 'Shellfish (unverified)',
+          conditions: 'Coronary Artery Disease · Hyperlipidemia',
+          meds: 'Atorvastatin 20 mg, Aspirin 81 mg · Last visit: Oct 18, 2026'
+        },
+        {
+          id: 'APT-1048', time: '11:00 AM', name: 'Amara Okafor', initials: 'AO', pid: '#MV-4817',
+          type: 'Routine', reason: 'Blood pressure review', status: 'Waiting',
+          demo: '44 yrs · Female · Blood Group: B+ · +1 (555) 839-2271',
+          confirmedAllergy: 'Sulfa drugs (Hives)', unverifiedAllergy: 'None reported',
+          conditions: 'Essential Hypertension',
+          meds: 'Amlodipine 5 mg daily · Last visit: Nov 29, 2026'
+        },
+        {
+          id: 'APT-1049', time: '09:00 AM', name: 'David Lindqvist', initials: 'DL', pid: '#MV-4815',
+          type: 'Follow-up', reason: 'Post-echocardiogram review', status: 'Completed',
+          demo: '57 yrs · Male · Blood Group: O- · +1 (555) 310-4429',
+          confirmedAllergy: 'None recorded', unverifiedAllergy: 'None reported',
+          conditions: 'Atrial Fibrillation (Controlled)',
+          meds: 'Apixaban 5 mg BID · Last visit: Dec 03, 2026'
+        },
+        {
+          id: 'APT-1050', time: '11:30 AM', name: 'Sophia Martinez', initials: 'SM', pid: '#MV-4816',
+          type: 'Follow-up', reason: 'Arrhythmia holter check', status: 'Cancelled',
+          demo: '29 yrs · Female · Blood Group: AB+ · +1 (555) 612-9034',
+          confirmedAllergy: 'None recorded', unverifiedAllergy: 'None reported',
+          conditions: 'Benign Sinus Tachycardia',
+          meds: 'No active prescriptions · Last visit: Sep 14, 2026'
+        }
+      ];
+
+      let selectedPid = '#MV-4821';
+      const queueTbody = document.getElementById('queue-tbody');
+      const queueSearch = document.getElementById('queue-search-input');
+      const queueFilter = document.getElementById('queue-status-filter');
+      const queueEmpty = document.getElementById('queue-empty-state');
+      const queueTableWrapper = document.getElementById('queue-table-wrapper');
+      const queueCountBadge = document.getElementById('queue-count-badge');
+
+      function badgeClass(status) {
+        if (status === 'In Progress') return 'bg-light-secondary-container text-light-on-secondary-container';
+        if (status === 'Checked In') return 'bg-light-primary text-light-on-primary';
+        if (status === 'Waiting') return 'bg-light-warning-container text-light-on-warning-container';
+        if (status === 'Completed') return 'bg-light-success-container text-light-on-success-container';
+        return 'bg-light-surface-container text-light-on-surface-variant';
+      }
+
+      function selectPatient(item) {
+        selectedPid = item.pid;
+        document.getElementById('pt-initials').textContent = item.initials;
+        document.getElementById('pt-name').textContent = item.name;
+        document.getElementById('pt-id').textContent = item.pid;
+        document.getElementById('pt-demographics').textContent = item.demo;
+        document.getElementById('pt-confirmed-allergy').textContent = item.confirmedAllergy;
+        document.getElementById('pt-unverified-allergy').textContent = item.unverifiedAllergy;
+        document.getElementById('pt-conditions').textContent = item.conditions;
+        document.getElementById('pt-meds').textContent = item.meds;
+        document.getElementById('enc-details').textContent = '#' + item.id + ' · Dec 03, 2026 · ' + item.time;
+        document.getElementById('enc-status').textContent = 'Dr. Elena Vance · ' + item.status;
+        document.getElementById('enc-reason').textContent = item.reason;
+        document.getElementById('modal-patient-name').textContent = item.name;
+        document.getElementById('workflow-status-pill').textContent = item.status;
+        renderQueue();
+      }
+
+      function renderQueue() {
+        const q = queueSearch.value.trim().toLowerCase();
+        const st = queueFilter.value;
+        const filtered = appointments.filter(function (a) {
+          const matchQ = !q || a.name.toLowerCase().includes(q) || a.pid.toLowerCase().includes(q) || a.reason.toLowerCase().includes(q);
+          const matchSt = st === 'all' || a.status === st;
+          return matchQ && matchSt;
+        });
+
+        queueCountBadge.textContent = filtered.length + ' patient' + (filtered.length === 1 ? '' : 's');
+        queueEmpty.classList.toggle('hidden', filtered.length > 0);
+        queueTableWrapper.classList.toggle('hidden', filtered.length === 0);
+
+        queueTbody.innerHTML = filtered.map(function (a) {
+          const activeRow = a.pid === selectedPid ? 'bg-light-surface-container-low' : 'hover:bg-light-surface-container-low';
+          return '<tr class="cursor-pointer ' + activeRow + '" data-pid="' + a.pid + '">' +
+            '<td class="py-2.5 pr-1 whitespace-nowrap tabular-nums font-label text-label-sm text-light-on-surface-variant">' + a.time + '</td>' +
+            '<td class="py-2.5 px-1"><div class="font-label text-label-md text-light-on-surface">' + a.name + '</div><div class="text-light-on-surface-variant">' + a.pid + ' · ' + a.type + '</div></td>' +
+            '<td class="py-2.5 px-1"><span class="inline-block px-1.5 py-0.5 rounded-full font-label text-label-sm whitespace-nowrap ' + badgeClass(a.status) + '">' + a.status + '</span></td>' +
+            '<td class="py-2.5 pl-1 text-right"><button type="button" class="select-pt-btn px-2 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap">View</button></td>' +
+          '</tr>';
+        }).join('');
+
+        queueTbody.querySelectorAll('tr').forEach(function (tr) {
+          tr.addEventListener('click', function () {
+            const pid = tr.getAttribute('data-pid');
+            const found = appointments.find(function (x) { return x.pid === pid; });
+            if (found) selectPatient(found);
+          });
+        });
+      }
+
+      queueSearch.addEventListener('input', renderQueue);
+      queueFilter.addEventListener('change', renderQueue);
+      renderQueue();
+
+      // Workspace tabs
+      const wsTabs = document.querySelectorAll('.ws-tab');
+      const wsPanels = document.querySelectorAll('.ws-panel');
+      wsTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-ws-tab');
+          wsTabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-light-primary', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          wsPanels.forEach(function (p) {
+            p.classList.toggle('hidden', p.id !== 'ws-panel-' + target);
+          });
+        });
+      });
+
+      // Toast helper
+      const toast = document.getElementById('action-toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('hidden');
+        }, 3000);
+      }
+
+      document.querySelectorAll('.clinical-route-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast('Routing to ' + btn.getAttribute('data-action-route') + ' for ' + selectedPid);
+        });
+      });
+
+      document.getElementById('start-consult-btn').addEventListener('click', function () {
+        const found = appointments.find(function (x) { return x.pid === selectedPid; });
+        if (found) {
+          found.status = 'In Progress';
+          selectPatient(found);
+          showToast('Consultation started for ' + found.name);
+        }
+      });
+
+      // AI Draft approval + Audit Trail
+      document.getElementById('approve-ai-draft-btn').addEventListener('click', function () {
+        document.getElementById('ai-draft-status').textContent = 'Status: Approved by Dr. Elena Vance';
+        document.getElementById('ai-draft-status').className = 'font-label text-label-sm text-light-success';
+        document.getElementById('doc-status-pill').textContent = 'Notes Approved';
+        document.getElementById('doc-status-pill').className = 'px-2 py-0.5 rounded bg-light-success-container text-light-on-success-container font-label text-label-sm';
+        document.getElementById('ai-audit-log').textContent = 'Audit: Approved by Dr. Elena Vance at 10:14 AM · Added to encounter record.';
+        showToast('AI draft approved and logged in audit trail.');
+      });
+
+      // Complete Consultation Modal
+      const confirmModal = document.getElementById('confirm-modal');
+      document.getElementById('complete-consult-btn').addEventListener('click', function () {
+        confirmModal.classList.remove('hidden');
+      });
+      document.getElementById('cancel-complete-btn').addEventListener('click', function () {
+        confirmModal.classList.add('hidden');
+      });
+      document.getElementById('confirm-complete-btn').addEventListener('click', function () {
+        confirmModal.classList.add('hidden');
+        const found = appointments.find(function (x) { return x.pid === selectedPid; });
+        if (found) {
+          found.status = 'Completed';
+          selectPatient(found);
+          document.getElementById('wf-step-done').className = 'py-1 px-1 rounded bg-light-success-container text-light-on-success-container';
+          showToast('Consultation completed for ' + found.name);
+        }
+      });
+
+      // State Switcher (Default / Loading / Empty / Error)
+      const stateSelect = document.getElementById('workspace-state-select');
+      const wsLoading = document.getElementById('workspace-loading');
+      const wsError = document.getElementById('workspace-error');
+      const wsMainGrid = document.getElementById('workspace-main-grid');
+      function applyWorkspaceState(st) {
+        wsLoading.classList.toggle('hidden', st !== 'loading');
+        wsError.classList.toggle('hidden', st !== 'error');
+        wsMainGrid.classList.toggle('hidden', st === 'loading' || st === 'error');
+        if (st === 'empty') {
+          queueFilter.value = 'Waiting';
+          queueSearch.value = 'zzzz-none';
+          renderQueue();
+        } else if (st === 'default') {
+          queueFilter.value = 'all';
+          queueSearch.value = '';
+          renderQueue();
+        }
+      }
+      stateSelect.addEventListener('change', function () {
+        applyWorkspaceState(stateSelect.value);
+      });
+      document.getElementById('retry-workspace-btn').addEventListener('click', function () {
+        stateSelect.value = 'default';
+        applyWorkspaceState('default');
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,713 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEDVEX — AI-Powered Healthcare Information Management System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="311fd40d81243208===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B0BEFE',
+        'light-on-secondary-container': '#3D4C83',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006C4A',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#85F8C4',
+        'light-on-success-container': '#002114',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 01. Sticky Navbar -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-4">
+        <a href="#home" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <div class="w-8 h-8 rounded-md bg-light-primary flex items-center justify-center shadow-sm" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.5 4.5C9.5 3.94772 9.94772 3.5 10.5 3.5H13.5C14.0523 3.5 14.5 3.94772 14.5 4.5V9.5H19.5C20.0523 9.5 20.5 9.94772 20.5 10.5V13.5C20.5 14.0523 20.0523 14.5 19.5 14.5H14.5V19.5C14.5 20.0523 14.0523 20.5 13.5 20.5H10.5C9.94772 20.5 9.5 20.0523 9.5 19.5V14.5H4.5C3.94772 14.5 3.5 14.0523 3.5 13.5V10.5C3.5 9.94772 3.94772 9.5 4.5 9.5H9.5V4.5Z" fill="#FFFFFF"></path>
+              <circle cx="18" cy="6" r="2" fill="#CAD3FF"></circle>
+            </svg>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tracking-tight">MEDVEX</span>
+        </a>
+
+        <nav aria-label="Primary landing navigation" class="hidden lg:flex items-center gap-6 font-label text-label-md text-light-on-surface-variant">
+          <a href="#home" class="hover:text-light-primary">Home</a>
+          <a href="#features" class="hover:text-light-primary">Features</a>
+          <a href="#solutions" class="hover:text-light-primary">Solutions</a>
+          <a href="#showcase" class="hover:text-light-primary">Modules</a>
+          <a href="#how-it-works" class="hover:text-light-primary">About</a>
+          <a href="#pricing" class="hover:text-light-primary">Pricing</a>
+          <a href="#contact" class="hover:text-light-primary">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a href="../medvex-login/MedvexLogin.html" class="hidden sm:inline-flex px-3 py-1.5 rounded border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low whitespace-nowrap">Login</a>
+          <button type="button" class="open-demo-modal px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container shadow-sm whitespace-nowrap">Book a Demo</button>
+          <button id="mobile-nav-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3 flex flex-col gap-2 font-label text-label-md">
+        <a href="#home" class="py-1 text-light-on-surface-variant">Home</a>
+        <a href="#features" class="py-1 text-light-on-surface-variant">Features</a>
+        <a href="#solutions" class="py-1 text-light-on-surface-variant">Solutions</a>
+        <a href="#showcase" class="py-1 text-light-on-surface-variant">Modules</a>
+        <a href="#how-it-works" class="py-1 text-light-on-surface-variant">About</a>
+        <a href="#pricing" class="py-1 text-light-on-surface-variant">Pricing</a>
+        <a href="#contact" class="py-1 text-light-on-surface-variant">Contact</a>
+        <a href="../medvex-login/MedvexLogin.html" class="py-1 text-light-primary">Login to MEDVEX</a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 02. Hero Section -->
+      <section id="home" class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-4">
+            <span class="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
+              <span>AI-Powered Healthcare Information Management System</span>
+            </span>
+            <h1 class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">
+              Transform Healthcare Operations with Intelligent Digital Solutions.
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-xl">
+              Manage patients, appointments, clinical records, billing, and hospital operations through one integrated healthcare management platform.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="button" class="open-demo-modal px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container shadow-sm whitespace-nowrap">Book a Demo</button>
+              <a href="#features" class="px-5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low whitespace-nowrap">Explore Features</a>
+            </div>
+          </div>
+
+          <!-- Hero SaaS Dashboard Mockup -->
+          <div class="lg:col-span-6">
+            <div class="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-3 shadow-md">
+              <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-light-primary"></span>
+                    <span class="font-label text-label-md text-light-on-surface">MEDVEX Command Center</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Live Operations</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 tabular-nums">
+                  <div class="rounded bg-light-surface-container-low p-2.5">
+                    <span class="block font-label text-label-sm text-light-on-surface-variant">Patients</span>
+                    <strong class="font-title text-title-md text-light-on-surface">14,820</strong>
+                  </div>
+                  <div class="rounded bg-light-surface-container-low p-2.5">
+                    <span class="block font-label text-label-sm text-light-on-surface-variant">Appointments</span>
+                    <strong class="font-title text-title-md text-light-primary">142 Today</strong>
+                  </div>
+                  <div class="rounded bg-light-surface-container-low p-2.5">
+                    <span class="block font-label text-label-sm text-light-on-surface-variant">Clinicians Active</span>
+                    <strong class="font-title text-title-md text-light-success">38 Online</strong>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div class="rounded border border-light-outline-variant p-2.5 flex flex-col gap-1.5">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Doctor Activity</span>
+                    <div class="flex justify-between font-body text-body-sm"><span>Dr. Elena Vance · Cardiology</span><span class="text-light-success font-label">In Consult</span></div>
+                    <div class="flex justify-between font-body text-body-sm"><span>Dr. Marcus Chen · General</span><span class="text-light-primary font-label">3 Waiting</span></div>
+                  </div>
+                  <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-2.5 flex flex-col gap-1">
+                    <div class="flex items-center gap-1 font-label text-label-sm text-light-primary">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">auto_awesome</span>
+                      <span>AI Assistant Draft</span>
+                    </div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Draft clinical summary prepared for clinician review. Source: #ENC-902.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. Problem Section -->
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-12 lg:py-16 flex flex-col gap-8">
+        <div class="max-w-2xl">
+          <h2 class="font-headline text-headline-md text-light-on-surface text-balance">Healthcare Operations Shouldn&#39;t Be Complicated.</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1 text-pretty">Hospitals and clinics lose hours every day navigating fragmented tools and manual handoffs.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-2">
+            <span class="material-symbols-outlined text-[24px] text-light-error" aria-hidden="true">link_off</span>
+            <h3 class="font-title text-label-lg text-light-on-surface">Disconnected Healthcare Systems</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Separate tools for scheduling, labs, and billing force staff to re-enter the same data across portals.</p>
+          </article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-2">
+            <span class="material-symbols-outlined text-[24px] text-light-error" aria-hidden="true">folder_off</span>
+            <h3 class="font-title text-label-lg text-light-on-surface">Manual Patient Record Management</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Paper charts and scattered PDFs slow down intake and make historical encounters difficult to locate.</p>
+          </article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-2">
+            <span class="material-symbols-outlined text-[24px] text-light-error" aria-hidden="true">event_busy</span>
+            <h3 class="font-title text-label-lg text-light-on-surface">Appointment Scheduling Difficulties</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Double bookings, missed follow-ups, and unclear clinician availability create waiting room bottlenecks.</p>
+          </article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-2">
+            <span class="material-symbols-outlined text-[24px] text-light-warning" aria-hidden="true">hourglass_bottom</span>
+            <h3 class="font-title text-label-lg text-light-on-surface">Time-Consuming Admin Processes</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Clinicians and coordinators spend excessive time on repetitive documentation and manual billing checks.</p>
+          </article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-2">
+            <span class="material-symbols-outlined text-[24px] text-light-warning" aria-hidden="true">visibility_off</span>
+            <h3 class="font-title text-label-lg text-light-on-surface">Limited Operational Visibility</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Administrators lack real-time insight into bed occupancy, lab turnaround, and departmental workload.</p>
+          </article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-2">
+            <span class="material-symbols-outlined text-[24px] text-light-warning" aria-hidden="true">clinical_notes</span>
+            <h3 class="font-title text-label-lg text-light-on-surface">Fragmented Clinical Information</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Lab results, prescriptions, and SOAP notes sit in silos instead of one unified patient timeline.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 04. Solution Section -->
+      <section id="solutions" class="bg-light-surface-container-lowest border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-light-on-surface text-balance">One Platform. Connected Healthcare Operations.</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">MEDVEX brings essential clinical, administrative, and operational workflows into one centralized, role-based platform.</p>
+            <ul class="flex flex-col gap-2 font-body text-body-md text-light-on-surface">
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span>Centralized patient management</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span>Digital clinical records &amp; SOAP notes</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span>Appointment &amp; queue management</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span>Hospital inpatient &amp; outpatient administration</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span>Billing, invoicing, and insurance tracking</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span>AI-assisted workflows with clinician review</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span>Integrated laboratory &amp; pharmacy operations</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-7">
+            <div class="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-4 shadow-sm">
+              <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
+                  <span class="font-title text-label-lg text-light-on-surface">Unified Hospital Architecture</span>
+                  <span class="font-label text-label-sm text-light-primary">Role-Based Access</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 font-body text-body-sm">
+                  <div class="rounded bg-light-surface-container-low p-3"><strong class="block font-label text-label-md text-light-on-surface">Intake &amp; Triage</strong><span class="text-light-on-surface-variant">Registration &amp; queue</span></div>
+                  <div class="rounded bg-light-surface-container-low p-3"><strong class="block font-label text-label-md text-light-on-surface">Doctor Portal</strong><span class="text-light-on-surface-variant">SOAP &amp; orders</span></div>
+                  <div class="rounded bg-light-surface-container-low p-3"><strong class="block font-label text-label-md text-light-on-surface">Lab &amp; Imaging</strong><span class="text-light-on-surface-variant">Requests &amp; reports</span></div>
+                  <div class="rounded bg-light-surface-container-low p-3"><strong class="block font-label text-label-md text-light-on-surface">E-Prescriptions</strong><span class="text-light-on-surface-variant">Pharmacy handoff</span></div>
+                  <div class="rounded bg-light-surface-container-low p-3"><strong class="block font-label text-label-md text-light-on-surface">Inpatient Beds</strong><span class="text-light-on-surface-variant">Ward &amp; discharge</span></div>
+                  <div class="rounded bg-light-surface-container-low p-3"><strong class="block font-label text-label-md text-light-on-surface">Billing &amp; Reports</strong><span class="text-light-on-surface-variant">Invoices &amp; KPIs</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. Features Section (14 Modules) -->
+      <section id="features" class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-12 lg:py-16 flex flex-col gap-8">
+        <div class="max-w-2xl">
+          <h2 class="font-headline text-headline-md text-light-on-surface text-balance">Everything Your Healthcare Organization Needs.</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1 text-pretty">Modular capabilities designed to work together across every department.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter-md">
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">group</span><h3 class="font-title text-label-lg">Patient Management</h3><p class="font-body text-body-sm text-light-on-surface-variant flex-1">Centralized patient profiles, demographics, and visit history.</p><a href="#showcase" class="font-label text-label-sm text-light-primary hover:underline">Learn More</a></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">calendar_month</span><h3 class="font-title text-label-lg">Appointment Management</h3><p class="font-body text-body-sm text-light-on-surface-variant flex-1">Calendar scheduling, queue tracking, and status updates.</p><a href="#showcase" class="font-label text-label-sm text-light-primary hover:underline">Learn More</a></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">folder_shared</span><h3 class="font-title text-label-lg">Electronic Health Records</h3><p class="font-body text-body-sm text-light-on-surface-variant flex-1">Structured longitudinal records accessible by authorized staff.</p><a href="#showcase" class="font-label text-label-sm text-light-primary hover:underline">Learn More</a></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">stethoscope</span><h3 class="font-title text-label-lg">Doctor Workspace</h3><p class="font-body text-body-sm text-light-on-surface-variant flex-1">Unified daily consultation queue and patient chart view.</p><a href="#showcase" class="font-label text-label-sm text-light-primary hover:underline">Learn More</a></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">edit_note</span><h3 class="font-title text-label-lg">Clinical Documentation</h3><p class="font-body text-body-sm text-light-on-surface-variant flex-1">Structured SOAP notes with clinician sign-off workflows.</p><a href="#showcase" class="font-label text-label-sm text-light-primary hover:underline">Learn More</a></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">prescriptions</span><h3 class="font-title text-label-lg">E-Prescriptions</h3><p class="font-body text-body-sm text-light-on-surface-variant flex-1">Electronic medication orders with allergy and interaction checks.</p><a href="#showcase" class="font-label text-label-sm text-light-primary hover:underline">Learn More</a></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">biotech</span><h3 class="font-title text-label-lg">Laboratory &amp; Imaging</h3><p class="font-body text-body-sm text-light-on-surface-variant flex-1">Diagnostic order tracking, sample status, and result review.</p><a href="#showcase" class="font-label text-label-sm text-light-primary hover:underline">Learn More</a></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">bed</span><h3 class="font-title text-label-lg">Inpatient Management</h3><p class="font-body text-body-sm text-light-on-surface-variant flex-1">Ward and bed occupancy tracking, transfers, and discharge.</p><a href="#showcase" class="font-label text-label-sm text-light-primary hover:underline">Learn More</a></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">medical_services</span><h3 class="font-title text-label-lg">Outpatient Management</h3><p class="font-body text-body-sm text-light-on-surface-variant flex-1">Coordinated clinic visits, triage, and follow-up scheduling.</p><a href="#showcase" class="font-label text-label-sm text-light-primary hover:underline">Learn More</a></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">receipt_long</span><h3 class="font-title text-label-lg">Billing &amp; Insurance</h3><p class="font-body text-body-sm text-light-on-surface-variant flex-1">Itemized invoicing, payment logging, and insurance claims.</p><a href="#showcase" class="font-label text-label-sm text-light-primary hover:underline">Learn More</a></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">local_pharmacy</span><h3 class="font-title text-label-lg">Pharmacy Management</h3><p class="font-body text-body-sm text-light-on-surface-variant flex-1">Prescription dispensing queues and medication stock alerts.</p><a href="#showcase" class="font-label text-label-sm text-light-primary hover:underline">Learn More</a></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">analytics</span><h3 class="font-title text-label-lg">Reports &amp; Analytics</h3><p class="font-body text-body-sm text-light-on-surface-variant flex-1">Aggregated operational KPIs and exportable department reports.</p><a href="#showcase" class="font-label text-label-sm text-light-primary hover:underline">Learn More</a></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">auto_awesome</span><h3 class="font-title text-label-lg">AI Healthcare Assistant</h3><p class="font-body text-body-sm text-light-on-surface-variant flex-1">Drafting and record summarization under clinician approval.</p><a href="#showcase" class="font-label text-label-sm text-light-primary hover:underline">Learn More</a></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2"><span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">manage_accounts</span><h3 class="font-title text-label-lg">User &amp; Role Management</h3><p class="font-body text-body-sm text-light-on-surface-variant flex-1">Granular least-privilege permissions and immutable audit logs.</p><a href="#showcase" class="font-label text-label-sm text-light-primary hover:underline">Learn More</a></article>
+        </div>
+      </section>
+
+      <!-- 06. Benefits Section -->
+      <section class="bg-light-surface-container-lowest border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-12 lg:py-16 flex flex-col gap-8">
+          <div class="max-w-2xl">
+            <h2 class="font-headline text-headline-md text-light-on-surface text-balance">Better Workflows. Better Operational Visibility.</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-1 text-pretty">Practical operational improvements built for busy clinical and administrative teams.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <div class="rounded-md border border-light-outline-variant p-4 flex flex-col gap-1.5"><h3 class="font-title text-label-lg">Reduce Repetitive Admin Work</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Shared patient context carries across registration, consultation, lab orders, and billing.</p></div>
+            <div class="rounded-md border border-light-outline-variant p-4 flex flex-col gap-1.5"><h3 class="font-title text-label-lg">Improve Information Accessibility</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Authorized staff locate patient histories and diagnostic updates from a single interface.</p></div>
+            <div class="rounded-md border border-light-outline-variant p-4 flex flex-col gap-1.5"><h3 class="font-title text-label-lg">Simplify Appointment Coordination</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Clear daily schedules help front-desk and clinical teams stay aligned on patient flow.</p></div>
+            <div class="rounded-md border border-light-outline-variant p-4 flex flex-col gap-1.5"><h3 class="font-title text-label-lg">Centralize Operational Information</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Keep clinical documentation, pharmacy queues, and financial records under one roof.</p></div>
+            <div class="rounded-md border border-light-outline-variant p-4 flex flex-col gap-1.5"><h3 class="font-title text-label-lg">Improve Workflow Visibility</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Track pending lab results, bed availability, and open invoices at a glance.</p></div>
+            <div class="rounded-md border border-light-outline-variant p-4 flex flex-col gap-1.5"><h3 class="font-title text-label-lg">Support Informed Decisions</h3><p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Structured reporting helps leadership review departmental activity with confidence.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. How It Works -->
+      <section id="how-it-works" class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-12 lg:py-16 flex flex-col gap-8">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface text-balance">Get Started with MEDVEX in Four Steps.</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2">
+            <span class="font-label text-label-sm text-light-primary">STEP 01</span>
+            <h3 class="font-title text-title-md">Discover</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Understand the organization&#39;s healthcare workflows and requirements.</p>
+          </div>
+          <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2">
+            <span class="font-label text-label-sm text-light-primary">STEP 02</span>
+            <h3 class="font-title text-title-md">Configure</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Set up modules, users, permissions, and workflows.</p>
+          </div>
+          <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2">
+            <span class="font-label text-label-sm text-light-primary">STEP 03</span>
+            <h3 class="font-title text-title-md">Implement</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Deploy the platform and integrate supported systems.</p>
+          </div>
+          <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-2">
+            <span class="font-label text-label-sm text-light-primary">STEP 04</span>
+            <h3 class="font-title text-title-md">Optimize</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Monitor operations and improve workflows over time.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. Product Showcase (Interactive Tabs) -->
+      <section id="showcase" class="bg-light-surface-container-lowest border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-12 lg:py-16 flex flex-col gap-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface text-balance">Explore the MEDVEX Platform.</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-1">Select a module to preview its interface layout.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Product Showcase Modules">
+              <button type="button" role="tab" aria-selected="true" data-sc="dashboard" class="sc-tab px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap">Hospital Dashboard</button>
+              <button type="button" role="tab" aria-selected="false" data-sc="patients" class="sc-tab px-3 py-1.5 rounded border border-light-outline-variant font-label text-label-sm whitespace-nowrap">Patient Management</button>
+              <button type="button" role="tab" aria-selected="false" data-sc="doctor" class="sc-tab px-3 py-1.5 rounded border border-light-outline-variant font-label text-label-sm whitespace-nowrap">Doctor Workspace</button>
+              <button type="button" role="tab" aria-selected="false" data-sc="calendar" class="sc-tab px-3 py-1.5 rounded border border-light-outline-variant font-label text-label-sm whitespace-nowrap">Appointment Calendar</button>
+              <button type="button" role="tab" aria-selected="false" data-sc="records" class="sc-tab px-3 py-1.5 rounded border border-light-outline-variant font-label text-label-sm whitespace-nowrap">Clinical Records</button>
+              <button type="button" role="tab" aria-selected="false" data-sc="ai" class="sc-tab px-3 py-1.5 rounded border border-light-outline-variant font-label text-label-sm whitespace-nowrap">AI Assistant</button>
+            </div>
+          </div>
+
+          <div class="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-4">
+            <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
+                <h3 id="sc-title" class="font-title text-title-md text-light-on-surface">Hospital Dashboard</h3>
+                <span class="font-label text-label-sm text-light-primary">MEDVEX Interface Preview</span>
+              </div>
+              <p id="sc-desc" class="font-body text-body-md text-light-on-surface-variant text-pretty">Centralized operational overview showing patient intake, daily appointments, active clinicians, and bed capacity in one view.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div class="rounded bg-light-surface-container-low p-3"><span id="sc-m1-label" class="block font-label text-label-sm text-light-on-surface-variant">Active Admissions</span><strong id="sc-m1-val" class="font-title text-title-md tabular-nums">210 / 250 beds</strong></div>
+                <div class="rounded bg-light-surface-container-low p-3"><span id="sc-m2-label" class="block font-label text-label-sm text-light-on-surface-variant">Today&#39;s Visits</span><strong id="sc-m2-val" class="font-title text-title-md tabular-nums">142 scheduled</strong></div>
+                <div class="rounded bg-light-surface-container-low p-3"><span id="sc-m3-label" class="block font-label text-label-sm text-light-on-surface-variant">Lab Turnaround</span><strong id="sc-m3-val" class="font-title text-title-md tabular-nums">3h 42m avg</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09. Testimonials / Trust Section (Clearly Marked Placeholders) -->
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-12 lg:py-16 flex flex-col gap-8">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface text-balance">Built Around Real Healthcare Workflows.</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Placeholder customer feedback blocks — replace with verified organization endorsements prior to launch.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-md flex items-center justify-center shrink-0">P1</span>
+              <div>
+                <h3 class="font-title text-label-lg">[Placeholder Name]</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Medical Director · [Hospital Name]</p>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">&#34;[Placeholder feedback describing how unified patient charts and appointment queues support daily clinical coordination.]&#34;</p>
+          </article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-md flex items-center justify-center shrink-0">P2</span>
+              <div>
+                <h3 class="font-title text-label-lg">[Placeholder Name]</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Operations Lead · [Clinic Group]</p>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">&#34;[Placeholder feedback highlighting role-based permissions, billing visibility, and streamlined intake workflows.]&#34;</p>
+          </article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-md flex items-center justify-center shrink-0">P3</span>
+              <div>
+                <h3 class="font-title text-label-lg">[Placeholder Name]</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Chief Nursing Officer · [Health System]</p>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">&#34;[Placeholder feedback noting clear inpatient bed tracking and timely laboratory status updates.]&#34;</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 10. Pricing Section (Placeholder Commercial Tiers) -->
+      <section id="pricing" class="bg-light-surface-container-lowest border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-12 lg:py-16 flex flex-col gap-8">
+          <div class="max-w-2xl">
+            <h2 class="font-headline text-headline-md text-light-on-surface text-balance">Flexible Solutions for Healthcare Organizations.</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Placeholder plan structures — final commercial pricing is tailored during onboarding.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-4">
+              <div>
+                <h3 class="font-title text-title-lg text-light-on-surface">Starter</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">For small clinics and outpatient practices.</p>
+              </div>
+              <div class="font-headline text-headline-sm text-light-on-surface">Placeholder Pricing</div>
+              <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant flex-1">
+                <li>• Core Patient, Appointment &amp; SOAP modules</li>
+                <li>• Up to 25 staff user accounts</li>
+                <li>• Standard business-hours support</li>
+                <li>• Basic CSV/PDF report exports</li>
+              </ul>
+              <button type="button" class="open-demo-modal w-full py-2 rounded border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low">Get Started</button>
+            </article>
+
+            <article class="rounded-md border-2 border-light-primary bg-light-surface-container-lowest p-6 flex flex-col gap-4 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-title text-title-lg text-light-on-surface">Professional</h3>
+                <span class="px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Popular</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">For multi-specialty clinics and regional hospitals.</p>
+              <div class="font-headline text-headline-sm text-light-primary">Placeholder Pricing</div>
+              <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant flex-1">
+                <li>• Full Clinical, Lab, Pharmacy &amp; Billing modules</li>
+                <li>• Up to 200 staff user accounts</li>
+                <li>• Priority support &amp; guided onboarding</li>
+                <li>• Supported EHR &amp; lab integrations</li>
+              </ul>
+              <button type="button" class="open-demo-modal w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Book a Demo</button>
+            </article>
+
+            <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-4">
+              <div>
+                <h3 class="font-title text-title-lg text-light-on-surface">Enterprise</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">For hospital networks and health systems.</p>
+              </div>
+              <div class="font-headline text-headline-sm text-light-on-surface">Custom Quote</div>
+              <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant flex-1">
+                <li>• All MEDVEX modules + AI Assistant governance</li>
+                <li>• Unlimited users &amp; multi-facility roles</li>
+                <li>• Dedicated account team &amp; 24/7 SLA</li>
+                <li>• Custom API &amp; enterprise integrations</li>
+              </ul>
+              <button type="button" class="open-demo-modal w-full py-2 rounded border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low">Contact Sales</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. FAQ Section (Accordion) -->
+      <section class="max-w-4xl mx-auto px-gutter-md lg:px-gutter-lg py-12 lg:py-16 flex flex-col gap-6">
+        <h2 class="font-headline text-headline-md text-light-on-surface text-center">Frequently Asked Questions.</h2>
+        <div class="flex flex-col gap-2.5" id="faq-accordion">
+          <details class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4" open>
+            <summary class="font-title text-label-lg cursor-pointer">What is MEDVEX?</summary>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-2 text-pretty">MEDVEX is an AI-powered Healthcare Information Management System designed to connect patient records, appointments, clinical documentation, diagnostics, pharmacy, billing, and analytics in one platform.</p>
+          </details>
+          <details class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4">
+            <summary class="font-title text-label-lg cursor-pointer">Who can use MEDVEX?</summary>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-2 text-pretty">Hospitals, outpatient clinics, doctors, nurses, pharmacists, lab technicians, receptionists, and healthcare administrators.</p>
+          </details>
+          <details class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4">
+            <summary class="font-title text-label-lg cursor-pointer">Which healthcare modules are available?</summary>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-2 text-pretty">Patient Management, Appointments, Doctor Portal, Clinical Records (SOAP), Lab &amp; Imaging, E-Prescriptions, Inpatient &amp; Outpatient Management, Billing &amp; Insurance, Pharmacy, Reports &amp; Analytics, AI Assistant, User Management, and Settings.</p>
+          </details>
+          <details class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4">
+            <summary class="font-title text-label-lg cursor-pointer">Can different hospital departments use the platform?</summary>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-2 text-pretty">Yes. Departments share a unified patient record while viewing role-appropriate queues, orders, and operational metrics.</p>
+          </details>
+          <details class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4">
+            <summary class="font-title text-label-lg cursor-pointer">Does MEDVEX support role-based access?</summary>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-2 text-pretty">Yes. Granular permissions enforce least-privilege access, ensuring clinical approvals and sensitive financial data remain restricted to authorized roles.</p>
+          </details>
+          <details class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4">
+            <summary class="font-title text-label-lg cursor-pointer">Can MEDVEX integrate with existing systems?</summary>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-2 text-pretty">MEDVEX supports configurable integration connectors for supported EHR/EMR, laboratory, pharmacy, and payment systems.</p>
+          </details>
+          <details class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4">
+            <summary class="font-title text-label-lg cursor-pointer">Does MEDVEX include AI capabilities?</summary>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-2 text-pretty">Yes. The AI Assistant supports record summarization, note drafting, and operational trend summaries. All AI-generated drafts require clinician review and approval.</p>
+          </details>
+          <details class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4">
+            <summary class="font-title text-label-lg cursor-pointer">How can we request a product demonstration?</summary>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-2 text-pretty">Click any &#34;Book a Demo&#34; button on this page to submit your organization details and schedule a walkthrough.</p>
+          </details>
+          <details class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4">
+            <summary class="font-title text-label-lg cursor-pointer">What support and onboarding options are available?</summary>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-2 text-pretty">Onboarding includes workflow discovery, role configuration, staff training, and ongoing technical support aligned with your plan.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- 12. Final CTA Section -->
+      <section id="contact" class="bg-light-primary text-light-on-primary">
+        <div class="max-w-5xl mx-auto px-gutter-md lg:px-gutter-lg py-12 lg:py-16 text-center flex flex-col items-center gap-4">
+          <h2 class="font-headline text-headline-md text-balance">Ready to Modernize Your Healthcare Operations?</h2>
+          <p class="font-body text-body-lg text-light-on-primary-container max-w-2xl text-pretty">Discover how MEDVEX can help your organization connect healthcare workflows and simplify daily operations.</p>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button type="button" class="open-demo-modal px-5 py-2.5 rounded bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low whitespace-nowrap">Book a Demo</button>
+            <button type="button" class="open-demo-modal px-5 py-2.5 rounded border border-light-on-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container whitespace-nowrap">Contact Sales</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 13. Footer -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 font-body text-body-sm">
+        <div class="col-span-2 sm:col-span-3 lg:col-span-1 flex flex-col gap-2">
+          <span class="font-title text-title-md text-light-on-surface">MEDVEX</span>
+          <p class="text-light-on-surface-variant">contact@medvex-example.org<br>+1 (555) 010-2000<br>420 Medical Center Pkwy, Suite 300</p>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <h3 class="font-label text-label-md text-light-on-surface">Company</h3>
+          <a href="#how-it-works" class="text-light-on-surface-variant hover:text-light-primary">About MEDVEX</a>
+          <a href="#contact" class="text-light-on-surface-variant hover:text-light-primary">Contact</a>
+          <a href="#contact" class="text-light-on-surface-variant hover:text-light-primary">Careers</a>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <h3 class="font-label text-label-md text-light-on-surface">Platform</h3>
+          <a href="#features" class="text-light-on-surface-variant hover:text-light-primary">Features</a>
+          <a href="#showcase" class="text-light-on-surface-variant hover:text-light-primary">Modules</a>
+          <a href="#solutions" class="text-light-on-surface-variant hover:text-light-primary">Integrations</a>
+          <a href="#pricing" class="text-light-on-surface-variant hover:text-light-primary">Pricing</a>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <h3 class="font-label text-label-md text-light-on-surface">Resources</h3>
+          <a href="#showcase" class="text-light-on-surface-variant hover:text-light-primary">Documentation</a>
+          <a href="#faq-accordion" class="text-light-on-surface-variant hover:text-light-primary">FAQs</a>
+          <a href="#contact" class="text-light-on-surface-variant hover:text-light-primary">Support</a>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <h3 class="font-label text-label-md text-light-on-surface">Legal</h3>
+          <a href="#contact" class="text-light-on-surface-variant hover:text-light-primary">Privacy Policy</a>
+          <a href="#contact" class="text-light-on-surface-variant hover:text-light-primary">Terms of Service</a>
+          <a href="#contact" class="text-light-on-surface-variant hover:text-light-primary">Security</a>
+        </div>
+      </div>
+      <div class="border-t border-light-outline-variant py-4 text-center font-body text-body-sm text-light-on-surface-variant">
+        © 2026 MEDVEX Healthcare Information Management System. All rights reserved.
+      </div>
+    </footer>
+  </div>
+
+  <!-- Demo / Contact Sales Modal -->
+  <div id="demo-modal" class="hidden fixed inset-0 z-50 bg-light-scrim/40 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="w-full max-w-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-lg flex flex-col gap-3">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
+        <h2 id="demo-modal-title" class="font-title text-title-md text-light-on-surface">Request a MEDVEX Demo</h2>
+        <button id="close-demo-modal" type="button" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Close</button>
+      </div>
+      <form id="demo-form" class="flex flex-col gap-3 font-body text-body-sm">
+        <div>
+          <label for="demo-name" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Full Name *</label>
+          <input id="demo-name" type="text" required placeholder="Dr. Jordan Taylor" class="w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        </div>
+        <div>
+          <label for="demo-email" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Work Email *</label>
+          <input id="demo-email" type="email" required placeholder="name@hospital.org" class="w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        </div>
+        <div>
+          <label for="demo-org" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Organization Name *</label>
+          <input id="demo-org" type="text" required placeholder="Regional Medical Center" class="w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        </div>
+        <p id="demo-success-msg" class="hidden rounded bg-light-success-container text-light-on-success-container p-2.5 font-label text-label-sm">Demo request submitted. Our healthcare solutions team will follow up shortly.</p>
+        <div class="flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+          <button id="cancel-demo-btn" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const mobileBtn = document.getElementById('mobile-nav-btn');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', () => {
+          const open = mobileDrawer.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!open));
+        });
+      }
+
+      // Showcase interactive tabs
+      const scData = {
+        dashboard: ['Hospital Dashboard', 'Centralized operational overview showing patient intake, daily appointments, active clinicians, and bed capacity in one view.', 'Active Admissions', '210 / 250 beds', 'Today\'s Visits', '142 scheduled', 'Lab Turnaround', '3h 42m avg'],
+        patients: ['Patient Management', 'Unified patient directory with demographics, allergy alerts, visit timelines, and one-click profile access.', 'Registered Patients', '14,820', 'Active Profiles', '12,410', 'New This Month', '318'],
+        doctor: ['Doctor Workspace', 'Streamlined clinician portal combining daily consultation queues, vitals, SOAP notes, and e-prescribing.', 'Daily Queue', '18 patients', 'Pending Sign-Offs', '3 notes', 'Avg Consult', '22 mins'],
+        calendar: ['Appointment Calendar', 'Multi-doctor scheduling grid with status tracking, conflict prevention, and department filters.', 'Completion Rate', '91.4%', 'Cancelled', '5.2%', 'Departments', '6 active'],
+        records: ['Clinical Records (SOAP)', 'Structured Subjective, Objective, Assessment, and Plan documentation with full audit history.', 'Signed Notes', '94.2%', 'Drafts Pending', '14', 'Access Control', 'Clinician-only'],
+        ai: ['AI Healthcare Assistant', 'Natural-language summarization and draft assistance with transparent sources and mandatory clinician approval.', 'Draft Mode', 'Review Required', 'Source Linking', 'Enabled', 'Auto-Prescribe', 'Disabled']
+      };
+      document.querySelectorAll('.sc-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.sc-tab').forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-light-primary', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('border', !active);
+            t.classList.toggle('border-light-outline-variant', !active);
+          });
+          const d = scData[tab.dataset.sc];
+          if (!d) return;
+          document.getElementById('sc-title').textContent = d[0];
+          document.getElementById('sc-desc').textContent = d[1];
+          document.getElementById('sc-m1-label').textContent = d[2];
+          document.getElementById('sc-m1-val').textContent = d[3];
+          document.getElementById('sc-m2-label').textContent = d[4];
+          document.getElementById('sc-m2-val').textContent = d[5];
+          document.getElementById('sc-m3-label').textContent = d[6];
+          document.getElementById('sc-m3-val').textContent = d[7];
+        });
+      });
+
+      // Demo modal
+      const modal = document.getElementById('demo-modal');
+      const successMsg = document.getElementById('demo-success-msg');
+      document.querySelectorAll('.open-demo-modal').forEach((b) => b.addEventListener('click', () => {
+        successMsg.classList.add('hidden');
+        modal.classList.remove('hidden');
+      }));
+      document.getElementById('close-demo-modal').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('cancel-demo-btn').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('demo-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        successMsg.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>
