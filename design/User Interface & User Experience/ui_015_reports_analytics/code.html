@@ -1,0 +1,1175 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports &amp; Analytics — MEDVEX</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B0BEFE',
+        'light-on-secondary-container': '#3D4C83',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006C4A',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#85F8C4',
+        'light-on-success-container': '#002114',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button id="mobile-sidebar-open-btn" type="button" aria-label="Open navigation sidebar" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+
+        <a href="../medvex-dashboard/MedvexDashboard.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <div class="w-8 h-8 rounded-md bg-light-primary flex items-center justify-center shadow-sm" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.5 4.5C9.5 3.94772 9.94772 3.5 10.5 3.5H13.5C14.0523 3.5 14.5 3.94772 14.5 4.5V9.5H19.5C20.0523 9.5 20.5 9.94772 20.5 10.5V13.5C20.5 14.0523 20.0523 14.5 19.5 14.5H14.5V19.5C14.5 20.0523 14.0523 20.5 13.5 20.5H10.5C9.94772 20.5 9.5 20.0523 9.5 19.5V14.5H4.5C3.94772 14.5 3.5 14.0523 3.5 13.5V10.5C3.5 9.94772 3.94772 9.5 4.5 9.5H9.5V4.5Z" fill="#FFFFFF"></path>
+              <circle cx="18" cy="6" r="2" fill="#CAD3FF"></circle>
+            </svg>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tracking-tight hidden sm:inline">MEDVEX</span>
+        </a>
+      </div>
+
+      <!-- Global Search -->
+      <div class="relative flex-1 max-w-md mr-auto hidden sm:block">
+        <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <input id="global-search-input" type="search" placeholder="Search reports, departments, or KPIs..." aria-label="Global search" class="w-full pl-9 pr-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+        <button id="notifications-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-error" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+        </button>
+
+        <div class="flex items-center gap-2 pl-2 border-l border-light-outline-variant">
+          <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">EV</div>
+          <div class="hidden lg:flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Dr. Elena Vance</span>
+            <span id="header-role-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hospital Administrator</span>
+          </div>
+        </div>
+
+        <a href="../medvex-login/MedvexLogin.html" aria-label="Log out of MEDVEX" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span class="hidden xl:inline">Logout</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Body Shell -->
+    <div class="flex-1 flex relative">
+      <div id="sidebar-backdrop" class="hidden fixed inset-0 z-20 bg-light-scrim/30 lg:hidden" aria-hidden="true"></div>
+
+      <!-- Sidebar Navigation (15 MEDVEX Modules, Reports & Analytics active) -->
+      <aside id="sidebar-nav" aria-label="Primary navigation" class="fixed lg:sticky top-16 left-0 z-20 w-64 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col py-gutter-md px-3 transition-transform duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div id="sidebar-header-row" class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-light-outline-variant">
+          <span class="sidebar-label font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Navigation</span>
+          <button id="sidebar-toggle-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span id="sidebar-toggle-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_open</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-1">
+          <a href="../medvex-dashboard/MedvexDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label">Dashboard</span>
+          </a>
+          <a href="../medvex-patient-list/MedvexPatientList.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span class="sidebar-label">Patients</span>
+          </a>
+          <a href="../medvex-appointments/AppointmentManagement.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            <span class="sidebar-label">Appointments</span>
+          </a>
+          <a href="../medvex-doctor-workspace/DoctorWorkspace.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">stethoscope</span>
+            <span class="sidebar-label">Doctor Portal</span>
+          </a>
+          <a href="../medvex-soap-notes/SoapNotes.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+            <span class="sidebar-label">Clinical Records</span>
+          </a>
+          <a href="../medvex-lab-imaging/LabImaging.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">biotech</span>
+            <span class="sidebar-label">Lab &amp; Imaging</span>
+          </a>
+          <a href="../medvex-eprescriptions/EPrescriptions.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">prescriptions</span>
+            <span class="sidebar-label">E-Prescriptions</span>
+          </a>
+          <a href="../medvex-inpatient/InpatientManagement.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bed</span>
+            <span class="sidebar-label">Inpatient Management</span>
+          </a>
+          <a href="#outpatient" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">medical_services</span>
+            <span class="sidebar-label">Outpatient Management</span>
+          </a>
+          <a href="../medvex-billing/BillingInsurance.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span class="sidebar-label">Billing &amp; Insurance</span>
+          </a>
+          <a href="#pharmacy" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_pharmacy</span>
+            <span class="sidebar-label">Pharmacy</span>
+          </a>
+          <a href="ReportsAnalytics.html" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">analytics</span>
+            <span class="sidebar-label">Reports &amp; Analytics</span>
+          </a>
+          <a href="#integrations" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span class="sidebar-label">Integrations</span>
+          </a>
+          <a href="#user-management" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">manage_accounts</span>
+            <span class="sidebar-label">User Management</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="sidebar-label">Settings</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 min-w-0 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
+
+        <!-- Page Header -->
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-sm">
+          <div>
+            <nav aria-label="Breadcrumb" class="font-label text-label-sm text-light-on-surface-variant mb-1">
+              <a href="../medvex-dashboard/MedvexDashboard.html" class="hover:text-light-primary">Dashboard</a>
+              <span aria-hidden="true"> / </span>
+              <span class="text-light-on-surface">Reports &amp; Analytics</span>
+            </nav>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Reports &amp; Analytics</h1>
+              <span id="reporting-period-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant tabular-nums">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">date_range</span>
+                <span>Nov 03 – Dec 03, 2026</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">Monitor hospital performance and operational insights</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="date-range-select" aria-label="Select reporting date range" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <option value="30d">Last 30 Days (Nov 03 – Dec 03)</option>
+              <option value="7d">Last 7 Days (Nov 26 – Dec 03)</option>
+              <option value="q4">Q4 2026 (Oct 01 – Dec 03)</option>
+              <option value="ytd">Year to Date (Jan 01 – Dec 03)</option>
+            </select>
+
+            <select id="role-access-select" aria-label="Preview role-based analytics access" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <option value="hospital_admin">Role: Hospital Administrator</option>
+              <option value="system_admin">Role: System Administrator</option>
+              <option value="doctor">Role: Doctor</option>
+              <option value="nurse">Role: Nurse</option>
+              <option value="receptionist">Role: Receptionist</option>
+              <option value="pharmacist">Role: Pharmacist</option>
+              <option value="lab_tech">Role: Lab Technician</option>
+            </select>
+
+            <select id="view-state-select" aria-label="Preview analytics view state" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <option value="default">State: Active Dashboard</option>
+              <option value="loading">State: Loading Skeleton</option>
+              <option value="empty">State: Empty Report</option>
+              <option value="error">State: Error State</option>
+            </select>
+
+            <button id="open-export-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container shadow-sm whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Export Report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Export / Filter Feedback Banner -->
+        <div id="status-toast" class="hidden rounded-md border border-light-outline-variant bg-light-success-container text-light-on-success-container px-4 py-2.5 flex items-center justify-between gap-3" role="status">
+          <div class="flex items-center gap-2 font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span id="status-toast-text">Report exported successfully.</span>
+          </div>
+          <button id="close-toast-btn" type="button" aria-label="Dismiss notification" class="text-light-on-success-container hover:opacity-75 font-label text-label-md">Dismiss</button>
+        </div>
+
+        <!-- Role-Based Access Scope Notice -->
+        <div id="role-scope-banner" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 font-body text-body-sm text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">verified_user</span>
+            <span id="role-scope-text">Hospital Administrator view: Full hospital operational &amp; financial analytics enabled. General analytics display aggregated, non-identifiable metrics only.</span>
+          </div>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Aggregated Data · HIPAA Safe</span>
+        </div>
+
+        <!-- Loading Skeleton State -->
+        <section id="state-loading-view" class="hidden grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-md" aria-label="Loading analytics data">
+          <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3 animate-pulse">
+            <div class="h-4 w-28 bg-light-surface-container-high rounded"></div>
+            <div class="h-8 w-36 bg-light-surface-container-high rounded"></div>
+            <div class="h-3 w-44 bg-light-surface-container rounded"></div>
+          </div>
+          <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3 animate-pulse">
+            <div class="h-4 w-32 bg-light-surface-container-high rounded"></div>
+            <div class="h-8 w-28 bg-light-surface-container-high rounded"></div>
+            <div class="h-3 w-40 bg-light-surface-container rounded"></div>
+          </div>
+          <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3 animate-pulse">
+            <div class="h-4 w-32 bg-light-surface-container-high rounded"></div>
+            <div class="h-8 w-24 bg-light-surface-container-high rounded"></div>
+            <div class="h-3 w-40 bg-light-surface-container rounded"></div>
+          </div>
+          <div class="sm:col-span-2 xl:col-span-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-3 animate-pulse">
+            <div class="h-5 w-48 bg-light-surface-container-high rounded"></div>
+            <div class="h-48 w-full bg-light-surface-container rounded"></div>
+          </div>
+        </section>
+
+        <!-- Empty State -->
+        <section id="state-empty-view" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl text-center flex flex-col items-center gap-2">
+          <span class="material-symbols-outlined text-[36px] text-light-on-surface-variant" aria-hidden="true">analytics</span>
+          <h2 class="font-title text-title-md text-light-on-surface">No analytics data for the selected filters</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-md">Try expanding the reporting date range or resetting your department and category filters to view operational metrics.</p>
+          <button id="empty-reset-btn" type="button" class="mt-2 px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Reset to Default Period</button>
+        </section>
+
+        <!-- Error State -->
+        <section id="state-error-view" class="hidden rounded-md border border-light-outline-variant bg-light-error-container text-light-on-error-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[24px] shrink-0" aria-hidden="true">error</span>
+            <div>
+              <h2 class="font-title text-title-md">Unable to load hospital analytics warehouse</h2>
+              <p class="font-body text-body-sm">The reporting service timed out while aggregating department metrics. No data has been lost.</p>
+            </div>
+          </div>
+          <button id="error-retry-btn" type="button" class="px-3.5 py-1.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low whitespace-nowrap">Retry Sync</button>
+        </section>
+
+        <!-- ACTIVE ANALYTICS WORKSPACE -->
+        <div id="analytics-main-content" class="flex flex-col gap-gutter-md">
+
+          <!-- 6 KPI Summary Cards -->
+          <section aria-label="Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-md">
+            <!-- KPI 1: Total Patients -->
+            <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-2 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-light-on-surface-variant">Total Patients</span>
+                <span class="w-8 h-8 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px]">groups</span>
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span id="kpi-patients-val" class="font-headline text-headline-md text-light-on-surface tabular-nums">14,820</span>
+                <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_up</span>
+                  <span>+6.4%</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">vs. 13,928 prior period · Active &amp; registered</p>
+            </article>
+
+            <!-- KPI 2: Total Appointments -->
+            <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-2 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-light-on-surface-variant">Total Appointments</span>
+                <span class="w-8 h-8 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px]">event_available</span>
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span id="kpi-appts-val" class="font-headline text-headline-md text-light-on-surface tabular-nums">3,412</span>
+                <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_up</span>
+                  <span>+4.1%</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">vs. 3,278 prior period · Scheduled visits</p>
+            </article>
+
+            <!-- KPI 3: Patient Admissions -->
+            <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-2 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-light-on-surface-variant">Patient Admissions</span>
+                <span class="w-8 h-8 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px]">local_hospital</span>
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span id="kpi-admissions-val" class="font-headline text-headline-md text-light-on-surface tabular-nums">486</span>
+                <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_down</span>
+                  <span>-2.3%</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">vs. 497 prior period · Inpatient intake</p>
+            </article>
+
+            <!-- KPI 4: Average Length of Stay -->
+            <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-2 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-light-on-surface-variant">Average Length of Stay</span>
+                <span class="w-8 h-8 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px]">bedtime</span>
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span id="kpi-alos-val" class="font-headline text-headline-md text-light-on-surface tabular-nums">4.2 days</span>
+                <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_down</span>
+                  <span>-0.3d</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">vs. 4.5 days prior period · Mean inpatient stay</p>
+            </article>
+
+            <!-- KPI 5: Appointment Completion Rate -->
+            <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-2 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-light-on-surface-variant">Appointment Completion Rate</span>
+                <span class="w-8 h-8 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px]">task_alt</span>
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span id="kpi-completion-val" class="font-headline text-headline-md text-light-on-surface tabular-nums">91.4%</span>
+                <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_up</span>
+                  <span>+1.8%</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">vs. 89.6% prior period · Completed / total</p>
+            </article>
+
+            <!-- KPI 6: Hospital Revenue (Role-gated) -->
+            <article id="kpi-revenue-card" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-2 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-light-on-surface-variant">Hospital Revenue</span>
+                <span class="w-8 h-8 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px]">payments</span>
+                </span>
+              </div>
+              <div id="kpi-revenue-open" class="flex flex-col gap-2">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span id="kpi-revenue-val" class="font-headline text-headline-md text-light-on-surface tabular-nums">$1,284,500</span>
+                  <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm tabular-nums">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_up</span>
+                    <span>+7.9%</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">vs. $1,190,450 prior period · Gross billed</p>
+              </div>
+              <div id="kpi-revenue-restricted" class="hidden flex items-center gap-2 py-1 text-light-on-surface-variant font-body text-body-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+                <span>Restricted for current role permissions</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Category Tabs -->
+          <div role="tablist" aria-label="Analytics Categories" class="flex flex-wrap items-center gap-1.5 border-b border-light-outline-variant pb-2">
+            <button type="button" role="tab" aria-selected="true" data-cat="overview" class="cat-tab px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md whitespace-nowrap">All Categories</button>
+            <button type="button" role="tab" aria-selected="false" data-cat="patient" class="cat-tab px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap">Patient</button>
+            <button type="button" role="tab" aria-selected="false" data-cat="appointment" class="cat-tab px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap">Appointment</button>
+            <button type="button" role="tab" aria-selected="false" data-cat="clinical" class="cat-tab px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap">Clinical</button>
+            <button type="button" role="tab" aria-selected="false" data-cat="inpatient" class="cat-tab px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap">Inpatient</button>
+            <button type="button" role="tab" aria-selected="false" data-cat="financial" class="cat-tab px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap">Financial</button>
+            <button type="button" role="tab" aria-selected="false" data-cat="pharmacy" class="cat-tab px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap">Pharmacy</button>
+            <button type="button" role="tab" aria-selected="false" data-cat="laboratory" class="cat-tab px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md whitespace-nowrap">Laboratory</button>
+          </div>
+
+          <!-- Main Grid: Left Analytics + Report Library (8 cols) | Right AI Insights Panel (4 cols) -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-md items-start">
+
+            <!-- LEFT COLUMN -->
+            <div class="xl:col-span-8 flex flex-col gap-gutter-md">
+
+              <!-- Primary Visualizations Grid -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+
+                <!-- Chart 1: Line Chart (Monthly Patient & Appointment Trends) -->
+                <section aria-label="Monthly Activity Trends" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3 shadow-sm">
+                  <div class="flex flex-col gap-1.5">
+                    <h2 class="font-title text-label-lg text-light-on-surface">Patient &amp; Appointment Trends</h2>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <p class="font-body text-body-sm text-light-on-surface-variant">Monthly volume · Jul – Dec 2026</p>
+                      <div class="flex items-center gap-3 font-label text-label-sm">
+                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-light-primary"></span>Appointments</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-light-secondary"></span>Registrations</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- SVG Line + Area Chart with interactive hover points -->
+                  <div class="relative">
+                    <svg viewBox="0 0 420 175" class="w-full h-44" role="img" aria-label="Line chart showing monthly appointments and patient registrations from July to December 2026">
+                      <!-- Grid lines -->
+                      <line x1="40" y1="20" x2="405" y2="20" stroke="#E2E1ED" stroke-width="1"></line>
+                      <line x1="40" y1="55" x2="405" y2="55" stroke="#E2E1ED" stroke-width="1"></line>
+                      <line x1="40" y1="90" x2="405" y2="90" stroke="#E2E1ED" stroke-width="1"></line>
+                      <line x1="40" y1="125" x2="405" y2="125" stroke="#E2E1ED" stroke-width="1"></line>
+                      <line x1="40" y1="145" x2="405" y2="145" stroke="#C4C5D7" stroke-width="1"></line>
+                      <!-- Y-Axis Labels -->
+                      <text x="34" y="24" text-anchor="end" fill="#434655" font-size="10">4k</text>
+                      <text x="34" y="59" text-anchor="end" fill="#434655" font-size="10">3k</text>
+                      <text x="34" y="94" text-anchor="end" fill="#434655" font-size="10">2k</text>
+                      <text x="34" y="129" text-anchor="end" fill="#434655" font-size="10">1k</text>
+                      <!-- X-Axis Labels -->
+                      <text x="55" y="163" text-anchor="middle" fill="#434655" font-size="10">Jul</text>
+                      <text x="123" y="163" text-anchor="middle" fill="#434655" font-size="10">Aug</text>
+                      <text x="191" y="163" text-anchor="middle" fill="#434655" font-size="10">Sep</text>
+                      <text x="259" y="163" text-anchor="middle" fill="#434655" font-size="10">Oct</text>
+                      <text x="327" y="163" text-anchor="middle" fill="#434655" font-size="10">Nov</text>
+                      <text x="395" y="163" text-anchor="middle" fill="#434655" font-size="10">Dec</text>
+                      <!-- Area fill under Appointments -->
+                      <polygon points="55,68 123,60 191,54 259,49 327,44 395,38 395,145 55,145" fill="#0037B0" fill-opacity="0.08"></polygon>
+                      <!-- Appointments Line -->
+                      <polyline fill="none" stroke="#0037B0" stroke-width="2.5" points="55,68 123,60 191,54 259,49 327,44 395,38"></polyline>
+                      <!-- Registrations Line -->
+                      <polyline fill="none" stroke="#4D5B94" stroke-width="2" stroke-dasharray="4 3" points="55,108 123,102 191,96 259,92 327,86 395,80"></polyline>
+                      <!-- Data Points with native title tooltips -->
+                      <circle cx="55" cy="68" r="4" fill="#0037B0" class="chart-pt cursor-pointer" data-tip="Jul: 2,680 appointments · 1,410 registrations"><title>Jul: 2,680 appointments</title></circle>
+                      <circle cx="123" cy="60" r="4" fill="#0037B0" class="chart-pt cursor-pointer" data-tip="Aug: 2,890 appointments · 1,520 registrations"><title>Aug: 2,890 appointments</title></circle>
+                      <circle cx="191" cy="54" r="4" fill="#0037B0" class="chart-pt cursor-pointer" data-tip="Sep: 3,020 appointments · 1,640 registrations"><title>Sep: 3,020 appointments</title></circle>
+                      <circle cx="259" cy="49" r="4" fill="#0037B0" class="chart-pt cursor-pointer" data-tip="Oct: 3,150 appointments · 1,710 registrations"><title>Oct: 3,150 appointments</title></circle>
+                      <circle cx="327" cy="44" r="4" fill="#0037B0" class="chart-pt cursor-pointer" data-tip="Nov: 3,278 appointments · 1,805 registrations"><title>Nov: 3,278 appointments</title></circle>
+                      <circle cx="395" cy="38" r="4.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5" class="chart-pt cursor-pointer" data-tip="Dec: 3,412 appointments · 1,920 registrations"><title>Dec: 3,412 appointments</title></circle>
+                    </svg>
+                    <p id="line-chart-tooltip" class="font-body text-body-sm text-light-on-surface-variant mt-1 tabular-nums">Hover a point to inspect monthly totals · Dec: 3,412 appointments</p>
+                  </div>
+                </section>
+
+                <!-- Chart 2: Department Comparison Bar Chart -->
+                <section aria-label="Department Volume Comparison" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3 shadow-sm">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h2 class="font-title text-label-lg text-light-on-surface">Department Activity</h2>
+                      <p class="font-body text-body-sm text-light-on-surface-variant text-balance">Completed encounters · Nov 03 – Dec 03</p>
+                    </div>
+                    <span class="font-label text-label-sm text-light-on-surface-variant shrink-0">5 Depts</span>
+                  </div>
+
+                  <div class="flex flex-col gap-2.5">
+                    <div class="flex flex-col gap-1">
+                      <div class="flex justify-between font-label text-label-sm">
+                        <span>Cardiology</span>
+                        <span class="tabular-nums text-light-on-surface-variant">842 encounters (94%)</span>
+                      </div>
+                      <div class="w-full h-2.5 rounded-full bg-light-surface-container">
+                        <div class="h-2.5 rounded-full bg-light-primary" style="width: 94%;"></div>
+                      </div>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <div class="flex justify-between font-label text-label-sm">
+                        <span>General Medicine</span>
+                        <span class="tabular-nums text-light-on-surface-variant">785 encounters (88%)</span>
+                      </div>
+                      <div class="w-full h-2.5 rounded-full bg-light-surface-container">
+                        <div class="h-2.5 rounded-full bg-light-primary" style="width: 88%;"></div>
+                      </div>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <div class="flex justify-between font-label text-label-sm">
+                        <span>Orthopedics</span>
+                        <span class="tabular-nums text-light-on-surface-variant">614 encounters (72%)</span>
+                      </div>
+                      <div class="w-full h-2.5 rounded-full bg-light-surface-container">
+                        <div class="h-2.5 rounded-full bg-light-secondary" style="width: 72%;"></div>
+                      </div>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <div class="flex justify-between font-label text-label-sm">
+                        <span>Pediatrics</span>
+                        <span class="tabular-nums text-light-on-surface-variant">530 encounters (64%)</span>
+                      </div>
+                      <div class="w-full h-2.5 rounded-full bg-light-surface-container">
+                        <div class="h-2.5 rounded-full bg-light-secondary" style="width: 64%;"></div>
+                      </div>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <div class="flex justify-between font-label text-label-sm">
+                        <span>Emergency</span>
+                        <span class="tabular-nums text-light-on-surface-variant">492 encounters (58%)</span>
+                      </div>
+                      <div class="w-full h-2.5 rounded-full bg-light-surface-container">
+                        <div class="h-2.5 rounded-full bg-light-primary-container" style="width: 58%;"></div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+              </div>
+
+              <!-- Category Breakdown Grid (Patient, Appointment, Clinical, Inpatient, Financial, Pharmacy, Laboratory) -->
+              <section aria-label="Domain Analytics Summaries" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+
+                <!-- Patient & Appointment Distribution (Donut + Stats) -->
+                <article data-cat-card="patient appointment" class="cat-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3 shadow-sm">
+                  <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-2">
+                    <h3 class="font-title text-label-lg text-light-on-surface">Patient &amp; Appointment Mix</h3>
+                    <span class="font-label text-label-sm text-light-on-surface-variant shrink-0">Aggregated</span>
+                  </div>
+                  <div class="flex items-center gap-4">
+                    <!-- SVG Donut Chart -->
+                    <svg viewBox="0 0 100 100" class="w-24 h-24 shrink-0" role="img" aria-label="Appointment status donut chart: 91.4% completed, 5.2% cancelled, 3.4% no-show">
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="#E8E7F3" stroke-width="14"></circle>
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="#0037B0" stroke-width="14" stroke-dasharray="218 239" stroke-dashoffset="0" transform="rotate(-90 50 50)"></circle>
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="#904D00" stroke-width="14" stroke-dasharray="13 239" stroke-dashoffset="-218" transform="rotate(-90 50 50)"></circle>
+                      <circle cx="50" cy="50" r="38" fill="none" stroke="#BA1A1A" stroke-width="14" stroke-dasharray="8 239" stroke-dashoffset="-231" transform="rotate(-90 50 50)"></circle>
+                      <text x="50" y="54" text-anchor="middle" fill="#1A1B23" font-size="14" font-weight="700">91.4%</text>
+                    </svg>
+                    <div class="flex-1 flex flex-col gap-1.5 font-body text-body-sm">
+                      <div class="flex justify-between"><span class="text-light-on-surface-variant">New vs Returning</span><span class="font-label tabular-nums">28% / 72%</span></div>
+                      <div class="flex justify-between"><span class="text-light-on-surface-variant">Completed Visits</span><span class="font-label tabular-nums text-light-success">3,118</span></div>
+                      <div class="flex justify-between"><span class="text-light-on-surface-variant">Cancelled / No-Show</span><span class="font-label tabular-nums">178 / 116</span></div>
+                      <div class="flex justify-between"><span class="text-light-on-surface-variant">Active Patients</span><span class="font-label tabular-nums">12,410 (83.7%)</span></div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Inpatient & Bed Occupancy -->
+                <article data-cat-card="inpatient clinical" class="cat-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3 shadow-sm">
+                  <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-2">
+                    <h3 class="font-title text-label-lg text-light-on-surface">Inpatient &amp; Clinical Ops</h3>
+                    <span class="px-2 py-0.5 rounded bg-light-warning-container text-light-on-warning-container font-label text-label-sm tabular-nums shrink-0">84% Occupied</span>
+                  </div>
+                  <div class="flex flex-col gap-2">
+                    <div class="flex justify-between font-body text-body-sm">
+                      <span class="text-light-on-surface-variant">Bed Occupancy (210 / 250 beds)</span>
+                      <span class="font-label tabular-nums">40 Available</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-light-surface-container">
+                      <div class="h-2.5 rounded-full bg-light-warning" style="width: 84%;"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-1 font-body text-body-sm">
+                      <div class="rounded bg-light-surface-container-low p-2">
+                        <span class="block text-light-on-surface-variant">Clinical Notes Signed</span>
+                        <span class="font-label text-label-md tabular-nums">94.2% (3,060)</span>
+                      </div>
+                      <div class="rounded bg-light-surface-container-low p-2">
+                        <span class="block text-light-on-surface-variant">Discharges (30d)</span>
+                        <span class="font-label text-label-md tabular-nums">472 patients</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Pharmacy & Laboratory -->
+                <article data-cat-card="pharmacy laboratory" class="cat-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3 shadow-sm">
+                  <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-2">
+                    <h3 class="font-title text-label-lg text-light-on-surface">Pharmacy &amp; Laboratory</h3>
+                    <span class="px-2 py-0.5 rounded bg-light-error-container text-light-on-error-container font-label text-label-sm tabular-nums shrink-0">4 Low Stock</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 font-body text-body-sm">
+                    <div class="rounded bg-light-surface-container-low p-2.5">
+                      <span class="block text-light-on-surface-variant">Rx Dispensed / Pending</span>
+                      <span class="font-label text-label-md tabular-nums">2,190 / 142</span>
+                    </div>
+                    <div class="rounded bg-light-surface-container-low p-2.5">
+                      <span class="block text-light-on-surface-variant">Inventory Adequacy</span>
+                      <span class="font-label text-label-md tabular-nums">92.8% stocked</span>
+                    </div>
+                    <div class="rounded bg-light-surface-container-low p-2.5">
+                      <span class="block text-light-on-surface-variant">Lab Requests (Done / Open)</span>
+                      <span class="font-label text-label-md tabular-nums">1,840 / 196</span>
+                    </div>
+                    <div class="rounded bg-light-surface-container-low p-2.5">
+                      <span class="block text-light-on-surface-variant">Avg Lab Turnaround</span>
+                      <span class="font-label text-label-md tabular-nums">3h 42m</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Financial Analytics (Role-gated) -->
+                <article id="financial-analytics-card" data-cat-card="financial" class="cat-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3 shadow-sm">
+                  <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-2">
+                    <h3 class="font-title text-label-lg text-light-on-surface">Financial Performance</h3>
+                    <span class="font-label text-label-sm text-light-on-surface-variant shrink-0">Nov 03 – Dec 03</span>
+                  </div>
+                  <div id="financial-card-open" class="grid grid-cols-2 gap-2 font-body text-body-sm">
+                    <div class="rounded bg-light-surface-container-low p-2.5">
+                      <span class="block text-light-on-surface-variant">Paid Invoices</span>
+                      <span class="font-label text-label-md tabular-nums text-light-success">$1,092,400 (85%)</span>
+                    </div>
+                    <div class="rounded bg-light-surface-container-low p-2.5">
+                      <span class="block text-light-on-surface-variant">Outstanding / Pending</span>
+                      <span class="font-label text-label-md tabular-nums">$192,100 (15%)</span>
+                    </div>
+                    <div class="col-span-2 rounded bg-light-surface-container-low p-2.5 flex items-center justify-between">
+                      <span class="text-light-on-surface-variant">Top Revenue Dept: Cardiology</span>
+                      <span class="font-label text-label-md tabular-nums">$418,200</span>
+                    </div>
+                  </div>
+                  <div id="financial-card-restricted" class="hidden flex items-center gap-2 py-4 text-light-on-surface-variant font-body text-body-sm">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+                    <span>Financial breakdown is restricted for your active role.</span>
+                  </div>
+                </article>
+
+              </section>
+
+              <!-- Report Library + Search & Dynamic Filters -->
+              <section aria-label="Report Library" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-2">
+                  <div>
+                    <h2 class="font-title text-title-md text-light-on-surface">Report Library</h2>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Search, filter, generate, and export structured hospital reports</p>
+                  </div>
+                  <span id="report-count-badge" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">7 reports available</span>
+                </div>
+
+                <!-- Search and Filter Controls -->
+                <div class="flex flex-wrap items-center gap-2">
+                  <input id="report-search-input" type="search" placeholder="Search report name..." aria-label="Search report name" class="flex-1 min-w-[160px] px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-body text-body-sm focus:bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <select id="filter-category" aria-label="Filter by report category" class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <option value="all">All Categories</option>
+                    <option value="patient">Patient</option>
+                    <option value="appointment">Appointment</option>
+                    <option value="inpatient">Inpatient</option>
+                    <option value="financial">Financial</option>
+                    <option value="pharmacy">Pharmacy</option>
+                    <option value="laboratory">Laboratory</option>
+                    <option value="clinical">Clinical / Doctor</option>
+                  </select>
+                  <select id="filter-department" aria-label="Filter by department" class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <option value="all">All Departments</option>
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="General Medicine">General Medicine</option>
+                    <option value="Orthopedics">Orthopedics</option>
+                    <option value="Laboratory">Laboratory</option>
+                    <option value="Pharmacy">Pharmacy</option>
+                  </select>
+                  <div class="flex items-center gap-2">
+                    <button id="apply-filters-btn" type="button" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container whitespace-nowrap">Apply Filters</button>
+                    <button id="reset-filters-btn" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low whitespace-nowrap">Reset</button>
+                  </div>
+                </div>
+
+                <!-- Report Library Table -->
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+                        <th class="py-2 px-2.5">Report Name</th>
+                        <th class="py-2 px-2.5">Description</th>
+                        <th class="py-2 px-2.5">Updated</th>
+                        <th class="py-2 px-2.5 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="report-library-tbody" class="divide-y divide-light-outline-variant font-body text-body-sm">
+                      <tr data-report-cat="patient" data-report-name="Patient Registration Report">
+                        <td class="py-2.5 px-2.5 font-label text-label-md text-light-on-surface">Patient Registration Report</td>
+                        <td class="py-2.5 px-2.5 text-light-on-surface-variant">Patient registration trends</td>
+                        <td class="py-2.5 px-2.5 tabular-nums text-light-on-surface-variant">Dec 03, 2026</td>
+                        <td class="py-2.5 px-2.5 text-right">
+                          <div class="inline-flex items-center gap-1.5">
+                            <button type="button" class="view-report-btn px-2.5 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap" data-report="Patient Registration Report">View</button>
+                            <button type="button" class="gen-report-btn px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container whitespace-nowrap" data-report="Patient Registration Report">Generate</button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr data-report-cat="appointment" data-report-name="Appointment Report">
+                        <td class="py-2.5 px-2.5 font-label text-label-md text-light-on-surface">Appointment Report</td>
+                        <td class="py-2.5 px-2.5 text-light-on-surface-variant">Appointment activity and status</td>
+                        <td class="py-2.5 px-2.5 tabular-nums text-light-on-surface-variant">Dec 03, 2026</td>
+                        <td class="py-2.5 px-2.5 text-right">
+                          <div class="inline-flex items-center gap-1.5">
+                            <button type="button" class="view-report-btn px-2.5 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap" data-report="Appointment Report">View</button>
+                            <button type="button" class="gen-report-btn px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container whitespace-nowrap" data-report="Appointment Report">Generate</button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr data-report-cat="inpatient" data-report-name="Admission Report">
+                        <td class="py-2.5 px-2.5 font-label text-label-md text-light-on-surface">Admission Report</td>
+                        <td class="py-2.5 px-2.5 text-light-on-surface-variant">Inpatient admission and discharge data</td>
+                        <td class="py-2.5 px-2.5 tabular-nums text-light-on-surface-variant">Dec 03, 2026</td>
+                        <td class="py-2.5 px-2.5 text-right">
+                          <div class="inline-flex items-center gap-1.5">
+                            <button type="button" class="view-report-btn px-2.5 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap" data-report="Admission Report">View</button>
+                            <button type="button" class="gen-report-btn px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container whitespace-nowrap" data-report="Admission Report">Generate</button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr data-report-cat="financial" data-report-name="Revenue Report">
+                        <td class="py-2.5 px-2.5 font-label text-label-md text-light-on-surface">Revenue Report</td>
+                        <td class="py-2.5 px-2.5 text-light-on-surface-variant">Financial performance</td>
+                        <td class="py-2.5 px-2.5 tabular-nums text-light-on-surface-variant">Dec 02, 2026</td>
+                        <td class="py-2.5 px-2.5 text-right">
+                          <div class="inline-flex items-center gap-1.5">
+                            <button type="button" class="view-report-btn px-2.5 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap" data-report="Revenue Report">View</button>
+                            <button type="button" class="gen-report-btn px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container whitespace-nowrap" data-report="Revenue Report">Generate</button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr data-report-cat="pharmacy" data-report-name="Pharmacy Report">
+                        <td class="py-2.5 px-2.5 font-label text-label-md text-light-on-surface">Pharmacy Report</td>
+                        <td class="py-2.5 px-2.5 text-light-on-surface-variant">Prescription and inventory activity</td>
+                        <td class="py-2.5 px-2.5 tabular-nums text-light-on-surface-variant">Dec 03, 2026</td>
+                        <td class="py-2.5 px-2.5 text-right">
+                          <div class="inline-flex items-center gap-1.5">
+                            <button type="button" class="view-report-btn px-2.5 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap" data-report="Pharmacy Report">View</button>
+                            <button type="button" class="gen-report-btn px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container whitespace-nowrap" data-report="Pharmacy Report">Generate</button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr data-report-cat="laboratory" data-report-name="Laboratory Report">
+                        <td class="py-2.5 px-2.5 font-label text-label-md text-light-on-surface">Laboratory Report</td>
+                        <td class="py-2.5 px-2.5 text-light-on-surface-variant">Laboratory workload and results status</td>
+                        <td class="py-2.5 px-2.5 tabular-nums text-light-on-surface-variant">Dec 03, 2026</td>
+                        <td class="py-2.5 px-2.5 text-right">
+                          <div class="inline-flex items-center gap-1.5">
+                            <button type="button" class="view-report-btn px-2.5 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap" data-report="Laboratory Report">View</button>
+                            <button type="button" class="gen-report-btn px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container whitespace-nowrap" data-report="Laboratory Report">Generate</button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr data-report-cat="clinical" data-report-name="Doctor Performance Report">
+                        <td class="py-2.5 px-2.5 font-label text-label-md text-light-on-surface">Doctor Performance Report</td>
+                        <td class="py-2.5 px-2.5 text-light-on-surface-variant">Operational workload indicators</td>
+                        <td class="py-2.5 px-2.5 tabular-nums text-light-on-surface-variant">Dec 01, 2026</td>
+                        <td class="py-2.5 px-2.5 text-right">
+                          <div class="inline-flex items-center gap-1.5">
+                            <button type="button" class="view-report-btn px-2.5 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap" data-report="Doctor Performance Report">View</button>
+                            <button type="button" class="gen-report-btn px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container whitespace-nowrap" data-report="Doctor Performance Report">Generate</button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p id="no-matching-reports" class="hidden font-body text-body-sm text-light-on-surface-variant py-3 text-center">No matching reports found. Try clearing your search or category filter.</p>
+              </section>
+            </div>
+
+            <!-- RIGHT COLUMN: AI Insights Panel -->
+            <aside aria-label="AI Insights Panel" class="xl:col-span-4 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3 shadow-sm">
+              <div class="flex items-start justify-between gap-2 border-b border-light-outline-variant pb-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                    <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                  </span>
+                  <div>
+                    <h2 class="font-title text-label-lg text-light-on-surface">AI Operational Insights</h2>
+                    <span class="inline-block px-2 py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">AI-Generated · Requires Review</span>
+                  </div>
+                </div>
+                <button id="refresh-ai-btn" type="button" class="px-2.5 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap">Refresh</button>
+              </div>
+
+              <div id="ai-insights-loading" class="hidden py-6 text-center font-body text-body-sm text-light-on-surface-variant">
+                Analyzing aggregated hospital metrics...
+              </div>
+
+              <div id="ai-insights-list" class="flex flex-col gap-2.5">
+                <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-3 flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-md text-light-on-surface">Observed Trend: Appointment Completion</span>
+                    <span class="font-label text-label-sm text-light-success tabular-nums">+1.8%</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Completion rose to 91.4% (3,118/3,412) in Nov–Dec. <strong>Possible explanation (unverified):</strong> SMS reminders rolled out in Nov.</p>
+                  <span class="font-label text-label-sm text-light-primary">Source: Appointment Report · Nov 03–Dec 03</span>
+                </div>
+
+                <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-3 flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-md text-light-on-surface">Bottleneck Alert: Lab Turnaround</span>
+                    <span class="font-label text-label-sm text-light-warning tabular-nums">3h 42m avg</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Pending lab tests rose 11% between 10 AM–1 PM. <strong>Uncertainty:</strong> Staffing logs not yet linked to confirm cause.</p>
+                  <span class="font-label text-label-sm text-light-primary">Source: Laboratory Report · 196 open</span>
+                </div>
+
+                <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-3 flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-md text-light-on-surface">Capacity Watch: Inpatient Beds</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">84% occupied</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">40 beds remain available while ALOS improved by 0.3 days. No unsupported clinical conclusions are generated.</p>
+                  <span class="font-label text-label-sm text-light-primary">Source: Admission Report · 210/250 beds</span>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-light-outline-variant flex items-center justify-between gap-2">
+                <span id="ai-approval-status" class="font-body text-body-sm text-light-on-surface-variant">Unapproved summary</span>
+                <button id="approve-ai-summary-btn" type="button" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container whitespace-nowrap">Approve for Sharing</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Export Report Modal -->
+  <div id="export-modal" class="hidden fixed inset-0 z-40 bg-light-scrim/40 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div class="w-full max-w-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-lg flex flex-col gap-3">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
+        <h2 id="export-modal-title" class="font-title text-title-md text-light-on-surface">Export Hospital Report</h2>
+        <button id="close-export-modal" type="button" aria-label="Close export modal" class="text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">Close</button>
+      </div>
+      <div class="flex flex-col gap-2 font-body text-body-sm">
+        <div><span class="text-light-on-surface-variant">Report:</span> <strong id="export-report-name">Hospital Performance Summary</strong></div>
+        <div><span class="text-light-on-surface-variant">Generated:</span> <span class="tabular-nums">Dec 03, 2026</span> · <span id="export-range-label">Last 30 Days</span></div>
+        <div>
+          <label for="export-format-select" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Export Format</label>
+          <select id="export-format-select" class="w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <option value="PDF">PDF Document (.pdf)</option>
+            <option value="Excel">Excel Workbook (.xlsx)</option>
+            <option value="CSV">CSV Data Table (.csv)</option>
+          </select>
+        </div>
+        <label class="inline-flex items-center gap-2 pt-1">
+          <input type="checkbox" checked class="rounded border-light-outline text-light-primary focus:ring-light-primary">
+          <span>Include data summary, chart snapshots &amp; table rows</span>
+        </label>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+        <button id="cancel-export-btn" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low">Cancel</button>
+        <button id="confirm-export-btn" type="button" class="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Download Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Detail Drawer/Modal -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-40 bg-light-scrim/40 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="w-full max-w-lg rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-lg flex flex-col gap-3">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
+        <h2 id="detail-modal-title" class="font-title text-title-md text-light-on-surface">Report Preview</h2>
+        <button id="close-detail-modal" type="button" aria-label="Close report preview" class="text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">Close</button>
+      </div>
+      <p id="detail-modal-meta" class="font-body text-body-sm text-light-on-surface-variant">Aggregated operational summary · Nov 03 – Dec 03, 2026</p>
+      <div class="rounded bg-light-surface-container-low p-3 font-body text-body-sm flex flex-col gap-1.5 tabular-nums">
+        <div class="flex justify-between"><span>Total Records Analyzed</span><strong>3,412</strong></div>
+        <div class="flex justify-between"><span>Completion / SLA Attainment</span><strong>91.4%</strong></div>
+        <div class="flex justify-between"><span>Identifiable Patient Fields</span><strong>Redacted (Aggregated)</strong></div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+        <button id="detail-export-btn" type="button" class="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Export This Report</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar-nav');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const mobileOpenBtn = document.getElementById('mobile-sidebar-open-btn');
+      const toggleBtn = document.getElementById('sidebar-toggle-btn');
+      const toggleIcon = document.getElementById('sidebar-toggle-icon');
+
+      if (mobileOpenBtn && sidebar && backdrop) {
+        mobileOpenBtn.addEventListener('click', () => {
+          const isOpen = !sidebar.classList.contains('-translate-x-full');
+          sidebar.classList.toggle('-translate-x-full', isOpen);
+          backdrop.classList.toggle('hidden', isOpen);
+        });
+        backdrop.addEventListener('click', () => {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.classList.add('hidden');
+        });
+      }
+
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', () => {
+          const collapsed = sidebar.classList.toggle('w-64');
+          sidebar.classList.toggle('w-20', collapsed);
+          sidebar.querySelectorAll('.sidebar-label').forEach((el) => el.classList.toggle('hidden', collapsed));
+          if (toggleIcon) toggleIcon.textContent = collapsed ? 'menu' : 'menu_open';
+        });
+      }
+
+      // View state switching
+      const viewStateSelect = document.getElementById('view-state-select');
+      const mainContent = document.getElementById('analytics-main-content');
+      const loadingView = document.getElementById('state-loading-view');
+      const emptyView = document.getElementById('state-empty-view');
+      const errorView = document.getElementById('state-error-view');
+
+      function applyViewState(state) {
+        mainContent.classList.toggle('hidden', state !== 'default');
+        loadingView.classList.toggle('hidden', state !== 'loading');
+        emptyView.classList.toggle('hidden', state !== 'empty');
+        errorView.classList.toggle('hidden', state !== 'error');
+      }
+      viewStateSelect.addEventListener('change', (e) => applyViewState(e.target.value));
+      document.getElementById('empty-reset-btn').addEventListener('click', () => { viewStateSelect.value = 'default'; applyViewState('default'); });
+      document.getElementById('error-retry-btn').addEventListener('click', () => { viewStateSelect.value = 'default'; applyViewState('default'); });
+
+      // Role-Based Access control preview
+      const roleSelect = document.getElementById('role-access-select');
+      const roleHeaderLabel = document.getElementById('header-role-label');
+      const roleScopeText = document.getElementById('role-scope-text');
+      const revOpen = document.getElementById('kpi-revenue-open');
+      const revLocked = document.getElementById('kpi-revenue-restricted');
+      const finOpen = document.getElementById('financial-card-open');
+      const finLocked = document.getElementById('financial-card-restricted');
+
+      const roleDescriptions = {
+        hospital_admin: ['Hospital Administrator', 'Hospital Administrator view: Full hospital operational & financial analytics enabled.', true],
+        system_admin: ['System Administrator', 'System Administrator view: System-wide operational, integration & performance reports enabled.', true],
+        doctor: ['Doctor', 'Doctor view: Authorized clinical and personal workload reports enabled. Financial totals restricted.', false],
+        nurse: ['Nurse', 'Nurse view: Nursing workflow, inpatient bed & clinical documentation reports enabled.', false],
+        receptionist: ['Receptionist', 'Receptionist view: Registration and appointment analytics enabled. Financial & clinical data restricted.', false],
+        pharmacist: ['Pharmacist', 'Pharmacist view: Pharmacy dispensing, inventory & low-stock alerts enabled.', false],
+        lab_tech: ['Lab Technician', 'Lab Technician view: Laboratory workload, turnaround & pending test analytics enabled.', false]
+      };
+
+      roleSelect.addEventListener('change', (e) => {
+        const [label, desc, allowFin] = roleDescriptions[e.target.value];
+        roleHeaderLabel.textContent = label;
+        roleScopeText.textContent = desc + ' General analytics display aggregated data only.';
+        revOpen.classList.toggle('hidden', !allowFin);
+        revLocked.classList.toggle('hidden', allowFin);
+        finOpen.classList.toggle('hidden', !allowFin);
+        finLocked.classList.toggle('hidden', allowFin);
+      });
+
+      // Category tabs
+      const catTabs = document.querySelectorAll('.cat-tab');
+      const catCards = document.querySelectorAll('.cat-card');
+      catTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const cat = tab.dataset.cat;
+          catTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-light-primary', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('bg-light-surface-container-lowest', !active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+            t.classList.toggle('border', !active);
+            t.classList.toggle('border-light-outline-variant', !active);
+          });
+          catCards.forEach((card) => {
+            const cats = card.dataset.catCard || '';
+            card.classList.toggle('hidden', cat !== 'overview' && !cats.includes(cat));
+          });
+        });
+      });
+
+      // Report filtering
+      const searchInput = document.getElementById('report-search-input');
+      const filterCat = document.getElementById('filter-category');
+      const rows = document.querySelectorAll('#report-library-tbody tr');
+      const noMatch = document.getElementById('no-matching-reports');
+      const countBadge = document.getElementById('report-count-badge');
+
+      function filterReports() {
+        const q = (searchInput.value || '').toLowerCase();
+        const c = filterCat.value;
+        let visible = 0;
+        rows.forEach((row) => {
+          const name = (row.dataset.reportName || '').toLowerCase();
+          const rCat = row.dataset.reportCat || '';
+          const match = name.includes(q) && (c === 'all' || rCat === c);
+          row.classList.toggle('hidden', !match);
+          if (match) visible++;
+        });
+        noMatch.classList.toggle('hidden', visible > 0);
+        countBadge.textContent = `${visible} report${visible === 1 ? '' : 's'} available`;
+      }
+      document.getElementById('apply-filters-btn').addEventListener('click', filterReports);
+      searchInput.addEventListener('input', filterReports);
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        searchInput.value = '';
+        filterCat.value = 'all';
+        filterReports();
+      });
+
+      // Toast helper
+      const toast = document.getElementById('status-toast');
+      const toastText = document.getElementById('status-toast-text');
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+      }
+      document.getElementById('close-toast-btn').addEventListener('click', () => toast.classList.add('hidden'));
+
+      // Export & Detail Modals
+      const exportModal = document.getElementById('export-modal');
+      const detailModal = document.getElementById('detail-modal');
+      const exportName = document.getElementById('export-report-name');
+      document.getElementById('open-export-btn').addEventListener('click', () => {
+        exportName.textContent = 'Hospital Performance Summary';
+        exportModal.classList.remove('hidden');
+      });
+      document.getElementById('close-export-modal').addEventListener('click', () => exportModal.classList.add('hidden'));
+      document.getElementById('cancel-export-btn').addEventListener('click', () => exportModal.classList.add('hidden'));
+      document.getElementById('confirm-export-btn').addEventListener('click', () => {
+        const fmt = document.getElementById('export-format-select').value;
+        exportModal.classList.add('hidden');
+        showToast(`${exportName.textContent} exported as ${fmt}.`);
+      });
+
+      document.querySelectorAll('.view-report-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('detail-modal-title').textContent = btn.dataset.report;
+          detailModal.classList.remove('hidden');
+        });
+      });
+      document.getElementById('close-detail-modal').addEventListener('click', () => detailModal.classList.add('hidden'));
+      document.getElementById('detail-export-btn').addEventListener('click', () => {
+        detailModal.classList.add('hidden');
+        exportName.textContent = document.getElementById('detail-modal-title').textContent;
+        exportModal.classList.remove('hidden');
+      });
+
+      document.querySelectorAll('.gen-report-btn').forEach((btn) => {
+        btn.addEventListener('click', () => showToast(`${btn.dataset.report} generated for current reporting period.`));
+      });
+
+      // AI Insights controls
+      document.getElementById('refresh-ai-btn').addEventListener('click', () => {
+        const list = document.getElementById('ai-insights-list');
+        const load = document.getElementById('ai-insights-loading');
+        list.classList.add('hidden');
+        load.classList.remove('hidden');
+        setTimeout(() => {
+          load.classList.add('hidden');
+          list.classList.remove('hidden');
+        }, 450);
+      });
+      document.getElementById('approve-ai-summary-btn').addEventListener('click', () => {
+        document.getElementById('ai-approval-status').textContent = 'Approved by Dr. Elena Vance · Ready to share';
+        showToast('AI operational summary approved for authorized sharing.');
+      });
+
+      // Chart point hover tooltip
+      const tipText = document.getElementById('line-chart-tooltip');
+      document.querySelectorAll('.chart-pt').forEach((pt) => {
+        pt.addEventListener('mouseenter', () => { tipText.textContent = pt.dataset.tip; });
+      });
+    })();
+  </script>
+
+
+</body></html>

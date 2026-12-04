@@ -1,0 +1,1061 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management — MEDVEX</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B0BEFE',
+        'light-on-secondary-container': '#3D4C83',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006C4A',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#85F8C4',
+        'light-on-success-container': '#002114',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button id="mobile-sidebar-open-btn" type="button" aria-label="Open navigation sidebar" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+
+        <a href="../medvex-dashboard/MedvexDashboard.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <div class="w-8 h-8 rounded-md bg-light-primary flex items-center justify-center shadow-sm" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.5 4.5C9.5 3.94772 9.94772 3.5 10.5 3.5H13.5C14.0523 3.5 14.5 3.94772 14.5 4.5V9.5H19.5C20.0523 9.5 20.5 9.94772 20.5 10.5V13.5C20.5 14.0523 20.0523 14.5 19.5 14.5H14.5V19.5C14.5 20.0523 14.0523 20.5 13.5 20.5H10.5C9.94772 20.5 9.5 20.0523 9.5 19.5V14.5H4.5C3.94772 14.5 3.5 14.0523 3.5 13.5V10.5C3.5 9.94772 3.94772 9.5 4.5 9.5H9.5V4.5Z" fill="#FFFFFF"></path>
+              <circle cx="18" cy="6" r="2" fill="#CAD3FF"></circle>
+            </svg>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tracking-tight hidden sm:inline">MEDVEX</span>
+        </a>
+      </div>
+
+      <!-- Global Search -->
+      <div class="relative flex-1 max-w-md mr-auto hidden sm:block">
+        <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" placeholder="Search users, roles, employee IDs, or audit logs..." aria-label="Global search" class="w-full pl-9 pr-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+        <button id="notifications-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-error" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+        </button>
+
+        <div class="flex items-center gap-2 pl-2 border-l border-light-outline-variant">
+          <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">MS</div>
+          <div class="hidden lg:flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Marcus Sterling</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">System Administrator</span>
+          </div>
+        </div>
+
+        <a href="../medvex-login/MedvexLogin.html" aria-label="Log out of MEDVEX" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span class="hidden xl:inline">Logout</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Body Shell -->
+    <div class="flex-1 flex relative">
+      <div id="sidebar-backdrop" class="hidden fixed inset-0 z-20 bg-light-scrim/30 lg:hidden" aria-hidden="true"></div>
+
+      <!-- Sidebar Navigation (15 MEDVEX Modules, User Management active) -->
+      <aside id="sidebar-nav" aria-label="Primary navigation" class="fixed lg:sticky top-16 left-0 z-20 w-64 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col py-gutter-md px-3 transition-transform duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div id="sidebar-header-row" class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-light-outline-variant">
+          <span class="sidebar-label font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Navigation</span>
+          <button id="sidebar-toggle-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span id="sidebar-toggle-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_open</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-1">
+          <a href="../medvex-dashboard/MedvexDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label">Dashboard</span>
+          </a>
+          <a href="../medvex-patient-list/MedvexPatientList.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span class="sidebar-label">Patients</span>
+          </a>
+          <a href="../medvex-appointments/AppointmentManagement.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            <span class="sidebar-label">Appointments</span>
+          </a>
+          <a href="../medvex-doctor-workspace/DoctorWorkspace.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">stethoscope</span>
+            <span class="sidebar-label">Doctor Portal</span>
+          </a>
+          <a href="../medvex-soap-notes/SoapNotes.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+            <span class="sidebar-label">Clinical Records</span>
+          </a>
+          <a href="../medvex-lab-imaging/LabImaging.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">biotech</span>
+            <span class="sidebar-label">Lab &amp; Imaging</span>
+          </a>
+          <a href="../medvex-eprescriptions/EPrescriptions.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">prescriptions</span>
+            <span class="sidebar-label">E-Prescriptions</span>
+          </a>
+          <a href="../medvex-inpatient/InpatientManagement.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bed</span>
+            <span class="sidebar-label">Inpatient Management</span>
+          </a>
+          <a href="#outpatient" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">medical_services</span>
+            <span class="sidebar-label">Outpatient Management</span>
+          </a>
+          <a href="../medvex-billing/BillingInsurance.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span class="sidebar-label">Billing &amp; Insurance</span>
+          </a>
+          <a href="#pharmacy" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_pharmacy</span>
+            <span class="sidebar-label">Pharmacy</span>
+          </a>
+          <a href="../medvex-reports/ReportsAnalytics.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span class="sidebar-label">Reports &amp; Analytics</span>
+          </a>
+          <a href="#integrations" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span class="sidebar-label">Integrations</span>
+          </a>
+          <a href="UserManagement.html" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">manage_accounts</span>
+            <span class="sidebar-label">User Management</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="sidebar-label">Settings</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 min-w-0 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
+
+        <!-- Page Header -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-sm">
+          <div>
+            <nav aria-label="Breadcrumb" class="font-label text-label-sm text-light-on-surface-variant mb-1">
+              <a href="../medvex-dashboard/MedvexDashboard.html" class="hover:text-light-primary">Dashboard</a>
+              <span aria-hidden="true"> / </span>
+              <span class="text-light-on-surface">User Management</span>
+            </nav>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">User Management</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">Manage system users, roles, and access permissions</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="view-state-select" aria-label="Preview view state" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <option value="default">State: Default User List</option>
+              <option value="loading">State: Loading State</option>
+              <option value="empty">State: Empty State</option>
+              <option value="error">State: Error State</option>
+            </select>
+
+            <button id="export-users-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md hover:bg-light-surface-container-low whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Export Users</span>
+            </button>
+
+            <button id="add-user-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container shadow-sm whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+              <span>Add New User</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback Toast -->
+        <div id="status-toast" class="hidden rounded-md border border-light-outline-variant bg-light-success-container text-light-on-success-container px-4 py-2.5 flex items-center justify-between gap-3" role="status">
+          <div class="flex items-center gap-2 font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span id="status-toast-text">Action completed.</span>
+          </div>
+          <button id="close-toast-btn" type="button" aria-label="Dismiss message" class="font-label text-label-md hover:opacity-75">Dismiss</button>
+        </div>
+
+        <!-- 5 User Statistics Cards -->
+        <section aria-label="User Statistics" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-gutter-md">
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex items-center justify-between gap-2 shadow-sm">
+            <div>
+              <span class="block font-label text-label-md text-light-on-surface-variant">Total Users</span>
+              <span class="font-headline text-headline-md text-light-on-surface tabular-nums">184</span>
+            </div>
+            <span class="w-9 h-9 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">group</span>
+            </span>
+          </article>
+
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex items-center justify-between gap-2 shadow-sm">
+            <div>
+              <span class="block font-label text-label-md text-light-on-surface-variant">Active Users</span>
+              <span class="font-headline text-headline-md text-light-success tabular-nums">162</span>
+            </div>
+            <span class="w-9 h-9 rounded bg-light-success-container text-light-on-success-container flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">verified_user</span>
+            </span>
+          </article>
+
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex items-center justify-between gap-2 shadow-sm">
+            <div>
+              <span class="block font-label text-label-md text-light-on-surface-variant">Inactive Users</span>
+              <span class="font-headline text-headline-md text-light-on-surface-variant tabular-nums">9</span>
+            </div>
+            <span class="w-9 h-9 rounded bg-light-surface-container-high text-light-on-surface-variant flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">person_off</span>
+            </span>
+          </article>
+
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex items-center justify-between gap-2 shadow-sm">
+            <div>
+              <span class="block font-label text-label-md text-light-on-surface-variant">Pending Invitations</span>
+              <span class="font-headline text-headline-md text-light-warning tabular-nums">8</span>
+            </div>
+            <span class="w-9 h-9 rounded bg-light-warning-container text-light-on-warning-container flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">mark_email_unread</span>
+            </span>
+          </article>
+
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex items-center justify-between gap-2 shadow-sm">
+            <div>
+              <span class="block font-label text-label-md text-light-on-surface-variant">Administrators</span>
+              <span class="font-headline text-headline-md text-light-primary tabular-nums">5</span>
+            </div>
+            <span class="w-9 h-9 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+            </span>
+          </article>
+        </section>
+
+        <!-- Loading / Empty / Error State Containers -->
+        <section id="state-loading-view" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-3 animate-pulse">
+          <div class="h-5 w-48 bg-light-surface-container-high rounded"></div>
+          <div class="h-10 w-full bg-light-surface-container rounded"></div>
+          <div class="h-10 w-full bg-light-surface-container rounded"></div>
+          <div class="h-10 w-full bg-light-surface-container rounded"></div>
+        </section>
+
+        <section id="state-empty-view" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl text-center flex flex-col items-center gap-2">
+          <span class="material-symbols-outlined text-[36px] text-light-on-surface-variant" aria-hidden="true">person_search</span>
+          <h2 class="font-title text-title-md text-light-on-surface">No users match your current filters</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-md">Clear your search query or reset role, department, and status filters to view all system accounts.</p>
+          <button id="empty-reset-btn" type="button" class="mt-2 px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Reset Filters</button>
+        </section>
+
+        <section id="state-error-view" class="hidden rounded-md border border-light-outline-variant bg-light-error-container text-light-on-error-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[24px] shrink-0" aria-hidden="true">error</span>
+            <div>
+              <h2 class="font-title text-title-md">Unable to retrieve directory records</h2>
+              <p class="font-body text-body-sm">The identity directory service did not respond in time. No account permissions were modified.</p>
+            </div>
+          </div>
+          <button id="error-retry-btn" type="button" class="px-3.5 py-1.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low whitespace-nowrap">Retry</button>
+        </section>
+
+        <!-- MAIN WORKSPACE -->
+        <div id="user-mgmt-workspace" class="flex flex-col gap-gutter-md">
+
+          <!-- Search & Filter Bar + User Data Table -->
+          <section aria-label="User Directory" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
+                <input id="user-search-input" type="search" placeholder="Search name, email, employee ID, or phone..." aria-label="Search users" class="flex-1 min-w-[200px] px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-body text-body-sm focus:bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+
+                <select id="filter-role" aria-label="Filter by role" class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <option value="all">All Roles</option>
+                  <option value="System Administrator">System Administrator</option>
+                  <option value="Hospital Administrator">Hospital Administrator</option>
+                  <option value="Doctor">Doctor</option>
+                  <option value="Nurse">Nurse</option>
+                  <option value="Receptionist">Receptionist</option>
+                  <option value="Pharmacist">Pharmacist</option>
+                  <option value="Lab Technician">Lab Technician</option>
+                  <option value="Patient">Patient</option>
+                </select>
+
+                <select id="filter-status" aria-label="Filter by account status" class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <option value="all">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Suspended">Suspended</option>
+                </select>
+
+                <select id="filter-dept" aria-label="Filter by department" class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <option value="all">All Departments</option>
+                  <option value="Administration">Administration</option>
+                  <option value="Cardiology">Cardiology</option>
+                  <option value="Emergency">Emergency</option>
+                  <option value="Pharmacy">Pharmacy</option>
+                  <option value="Laboratory">Laboratory</option>
+                </select>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="apply-filters-btn" type="button" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container whitespace-nowrap">Apply Filters</button>
+                <button id="reset-filters-btn" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low whitespace-nowrap">Reset</button>
+              </div>
+            </div>
+
+            <!-- Bulk Actions Bar -->
+            <div id="bulk-action-bar" class="hidden rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+              <span id="bulk-count-text" class="font-label text-label-md text-light-on-surface">0 users selected</span>
+              <div class="flex items-center gap-2">
+                <button id="bulk-invite-btn" type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm hover:bg-light-surface-container">Resend Activation</button>
+                <button id="bulk-deactivate-btn" type="button" class="px-2.5 py-1 rounded bg-light-error-container text-light-on-error-container font-label text-label-sm hover:opacity-90">Deactivate Selected</button>
+              </div>
+            </div>
+
+            <!-- Desktop/Tablet Table -->
+            <div class="hidden md:block overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+                    <th class="py-2 px-2 w-8"><input id="select-all-users" type="checkbox" aria-label="Select all users" class="rounded border-light-outline text-light-primary focus:ring-light-primary"></th>
+                    <th class="py-2 px-2">User ID</th>
+                    <th class="py-2 px-2">User Name</th>
+                    <th class="py-2 px-2">Email</th>
+                    <th class="py-2 px-2">Role</th>
+                    <th class="py-2 px-2">Department</th>
+                    <th class="py-2 px-2">Last Login</th>
+                    <th class="py-2 px-2">Status</th>
+                    <th class="py-2 px-2 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="users-tbody" class="divide-y divide-light-outline-variant font-body text-body-sm">
+                  <tr data-uid="USR-101" data-name="Dr. Elena Vance" data-email="e.vance@medvex.org" data-emp="EMP-2041" data-role="Doctor" data-dept="Cardiology" data-status="Active" data-phone="+1 (555) 234-8910" data-joined="2023-04-12" data-login="Dec 03, 2026 · 09:42 AM">
+                    <td class="py-2.5 px-2"><input type="checkbox" aria-label="Select Dr. Elena Vance" class="user-row-cb rounded border-light-outline text-light-primary focus:ring-light-primary"></td>
+                    <td class="py-2.5 px-2 tabular-nums text-light-on-surface-variant">USR-101</td>
+                    <td class="py-2.5 px-2">
+                      <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center shrink-0">EV</span>
+                        <span class="font-label text-label-md text-light-on-surface">Dr. Elena Vance</span>
+                      </div>
+                    </td>
+                    <td class="py-2.5 px-2 text-light-on-surface-variant">e.vance@medvex.org</td>
+                    <td class="py-2.5 px-2 font-label text-label-sm">Doctor</td>
+                    <td class="py-2.5 px-2">Cardiology</td>
+                    <td class="py-2.5 px-2 tabular-nums text-light-on-surface-variant">Dec 03, 09:42 AM</td>
+                    <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span></td>
+                    <td class="py-2.5 px-2 text-right">
+                      <div class="inline-flex items-center gap-1">
+                        <button type="button" class="view-user-btn px-2 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low">View</button>
+                        <button type="button" class="edit-user-btn px-2 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low">Edit</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-uid="USR-102" data-name="Clara Diaz" data-email="c.diaz@medvex.org" data-emp="EMP-2198" data-role="Nurse" data-dept="Emergency" data-status="Active" data-phone="+1 (555) 391-4420" data-joined="2024-01-18" data-login="Dec 03, 2026 · 08:15 AM">
+                    <td class="py-2.5 px-2"><input type="checkbox" aria-label="Select Clara Diaz" class="user-row-cb rounded border-light-outline text-light-primary focus:ring-light-primary"></td>
+                    <td class="py-2.5 px-2 tabular-nums text-light-on-surface-variant">USR-102</td>
+                    <td class="py-2.5 px-2">
+                      <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center shrink-0">CD</span>
+                        <span class="font-label text-label-md text-light-on-surface">Clara Diaz</span>
+                      </div>
+                    </td>
+                    <td class="py-2.5 px-2 text-light-on-surface-variant">c.diaz@medvex.org</td>
+                    <td class="py-2.5 px-2 font-label text-label-sm">Nurse</td>
+                    <td class="py-2.5 px-2">Emergency</td>
+                    <td class="py-2.5 px-2 tabular-nums text-light-on-surface-variant">Dec 03, 08:15 AM</td>
+                    <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span></td>
+                    <td class="py-2.5 px-2 text-right">
+                      <div class="inline-flex items-center gap-1">
+                        <button type="button" class="view-user-btn px-2 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low">View</button>
+                        <button type="button" class="edit-user-btn px-2 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low">Edit</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-uid="USR-103" data-name="Dr. Samir Patel" data-email="s.patel@medvex.org" data-emp="EMP-2310" data-role="Pharmacist" data-dept="Pharmacy" data-status="Pending" data-phone="+1 (555) 602-7714" data-joined="2026-12-01" data-login="Never (Invite sent)">
+                    <td class="py-2.5 px-2"><input type="checkbox" aria-label="Select Dr. Samir Patel" class="user-row-cb rounded border-light-outline text-light-primary focus:ring-light-primary"></td>
+                    <td class="py-2.5 px-2 tabular-nums text-light-on-surface-variant">USR-103</td>
+                    <td class="py-2.5 px-2">
+                      <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm flex items-center justify-center shrink-0">SP</span>
+                        <span class="font-label text-label-md text-light-on-surface">Dr. Samir Patel</span>
+                      </div>
+                    </td>
+                    <td class="py-2.5 px-2 text-light-on-surface-variant">s.patel@medvex.org</td>
+                    <td class="py-2.5 px-2 font-label text-label-sm">Pharmacist</td>
+                    <td class="py-2.5 px-2">Pharmacy</td>
+                    <td class="py-2.5 px-2 tabular-nums text-light-on-surface-variant">Invite pending</td>
+                    <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">Pending</span></td>
+                    <td class="py-2.5 px-2 text-right">
+                      <div class="inline-flex items-center gap-1">
+                        <button type="button" class="view-user-btn px-2 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low">View</button>
+                        <button type="button" class="edit-user-btn px-2 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low">Edit</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-uid="USR-104" data-name="Hannah Brooks" data-email="h.brooks@medvex.org" data-emp="EMP-1872" data-role="Lab Technician" data-dept="Laboratory" data-status="Inactive" data-phone="+1 (555) 784-1190" data-joined="2022-09-04" data-login="Oct 19, 2026 · 04:10 PM">
+                    <td class="py-2.5 px-2"><input type="checkbox" aria-label="Select Hannah Brooks" class="user-row-cb rounded border-light-outline text-light-primary focus:ring-light-primary"></td>
+                    <td class="py-2.5 px-2 tabular-nums text-light-on-surface-variant">USR-104</td>
+                    <td class="py-2.5 px-2">
+                      <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm flex items-center justify-center shrink-0">HB</span>
+                        <span class="font-label text-label-md text-light-on-surface">Hannah Brooks</span>
+                      </div>
+                    </td>
+                    <td class="py-2.5 px-2 text-light-on-surface-variant">h.brooks@medvex.org</td>
+                    <td class="py-2.5 px-2 font-label text-label-sm">Lab Technician</td>
+                    <td class="py-2.5 px-2">Laboratory</td>
+                    <td class="py-2.5 px-2 tabular-nums text-light-on-surface-variant">Oct 19, 04:10 PM</td>
+                    <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-sm">Inactive</span></td>
+                    <td class="py-2.5 px-2 text-right">
+                      <div class="inline-flex items-center gap-1">
+                        <button type="button" class="view-user-btn px-2 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low">View</button>
+                        <button type="button" class="edit-user-btn px-2 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low">Edit</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-uid="USR-105" data-name="Jordan Reed" data-email="j.reed@medvex.org" data-emp="EMP-2094" data-role="Receptionist" data-dept="Administration" data-status="Suspended" data-phone="+1 (555) 442-9081" data-joined="2024-06-15" data-login="Nov 28, 2026 · 01:05 PM">
+                    <td class="py-2.5 px-2"><input type="checkbox" aria-label="Select Jordan Reed" class="user-row-cb rounded border-light-outline text-light-primary focus:ring-light-primary"></td>
+                    <td class="py-2.5 px-2 tabular-nums text-light-on-surface-variant">USR-105</td>
+                    <td class="py-2.5 px-2">
+                      <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm flex items-center justify-center shrink-0">JR</span>
+                        <span class="font-label text-label-md text-light-on-surface">Jordan Reed</span>
+                      </div>
+                    </td>
+                    <td class="py-2.5 px-2 text-light-on-surface-variant">j.reed@medvex.org</td>
+                    <td class="py-2.5 px-2 font-label text-label-sm">Receptionist</td>
+                    <td class="py-2.5 px-2">Administration</td>
+                    <td class="py-2.5 px-2 tabular-nums text-light-on-surface-variant">Nov 28, 01:05 PM</td>
+                    <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Suspended</span></td>
+                    <td class="py-2.5 px-2 text-right">
+                      <div class="inline-flex items-center gap-1">
+                        <button type="button" class="view-user-btn px-2 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low">View</button>
+                        <button type="button" class="edit-user-btn px-2 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low">Edit</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Mobile User Cards -->
+            <div class="md:hidden flex flex-col gap-2">
+              <div class="rounded border border-light-outline-variant p-3 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-label text-label-md text-light-on-surface">Dr. Elena Vance · <span class="text-light-success">Active</span></div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">Doctor · Cardiology</div>
+                </div>
+                <button type="button" class="view-user-btn px-2.5 py-1 rounded border border-light-outline-variant font-label text-label-sm" data-uid="USR-101">Manage</button>
+              </div>
+              <div class="rounded border border-light-outline-variant p-3 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-label text-label-md text-light-on-surface">Clara Diaz · <span class="text-light-success">Active</span></div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">Nurse · Emergency</div>
+                </div>
+                <button type="button" class="view-user-btn px-2.5 py-1 rounded border border-light-outline-variant font-label text-label-sm" data-uid="USR-102">Manage</button>
+              </div>
+              <div class="rounded border border-light-outline-variant p-3 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-label text-label-md text-light-on-surface">Dr. Samir Patel · <span class="text-light-warning">Pending</span></div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">Pharmacist · Pharmacy</div>
+                </div>
+                <button type="button" class="view-user-btn px-2.5 py-1 rounded border border-light-outline-variant font-label text-label-sm" data-uid="USR-103">Manage</button>
+              </div>
+            </div>
+
+            <!-- Pagination Footer -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">
+              <span id="user-pagination-label" class="tabular-nums">Showing 1–5 of 184 accounts</span>
+              <div class="flex items-center gap-2">
+                <select aria-label="Rows per page" class="px-2 py-1 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <option>5 rows</option>
+                  <option>10 rows</option>
+                  <option>25 rows</option>
+                </select>
+                <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low">Previous</button>
+                <button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low">Next</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Two-Column Grid: Role & Permission Matrix (7 cols) | User Profile & Security Audit (5 cols) -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-md items-start">
+
+            <!-- Role & Permission Matrix -->
+            <section aria-label="Role and Permission Management" class="xl:col-span-7 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-2">
+                <div>
+                  <h2 class="font-title text-title-md text-light-on-surface">Role &amp; Permission Matrix</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Least-privilege access control · Clinical approval restricted to licensed clinicians</p>
+                </div>
+                <select id="matrix-role-select" aria-label="Select role to configure permissions" class="px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <option value="Doctor">Doctor</option>
+                  <option value="System Administrator">System Administrator</option>
+                  <option value="Hospital Administrator">Hospital Administrator</option>
+                  <option value="Nurse">Nurse</option>
+                  <option value="Receptionist">Receptionist</option>
+                  <option value="Pharmacist">Pharmacist</option>
+                  <option value="Lab Technician">Lab Technician</option>
+                  <option value="Patient">Patient</option>
+                </select>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+                      <th class="py-2 px-2">Permission Category</th>
+                      <th class="py-2 px-2 text-center">View</th>
+                      <th class="py-2 px-2 text-center">Create</th>
+                      <th class="py-2 px-2 text-center">Edit</th>
+                      <th class="py-2 px-2 text-center">Delete</th>
+                      <th class="py-2 px-2 text-center">Approve</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant font-body text-body-sm">
+                    <tr>
+                      <td class="py-2 px-2 font-label text-label-md">Dashboard &amp; Analytics</td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" checked aria-label="Dashboard View" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" aria-label="Dashboard Create" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" aria-label="Dashboard Edit" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" aria-label="Dashboard Delete" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" aria-label="Dashboard Approve" class="rounded border-light-outline text-light-primary"></td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-2 font-label text-label-md">Patient Management</td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" checked aria-label="Patients View" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" checked aria-label="Patients Create" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" checked aria-label="Patients Edit" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" aria-label="Patients Delete" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" aria-label="Patients Approve" class="rounded border-light-outline text-light-primary"></td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-2 font-label text-label-md">Appointments</td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" checked aria-label="Appointments View" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" checked aria-label="Appointments Create" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" checked aria-label="Appointments Edit" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" aria-label="Appointments Delete" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" aria-label="Appointments Approve" class="rounded border-light-outline text-light-primary"></td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-2 font-label text-label-md">Clinical Records</td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" checked aria-label="Clinical Records View" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" checked aria-label="Clinical Records Create" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" checked aria-label="Clinical Records Edit" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" disabled aria-label="Clinical Records Delete restricted" class="rounded border-light-outline opacity-40"></td>
+                      <td class="py-2 px-2 text-center"><input id="clinical-approve-cb" type="checkbox" checked aria-label="Clinical Records Approve" class="rounded border-light-outline text-light-primary"></td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-2 font-label text-label-md">Prescriptions</td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" checked aria-label="Prescriptions View" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" checked aria-label="Prescriptions Create" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" checked aria-label="Prescriptions Edit" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" disabled aria-label="Prescriptions Delete restricted" class="rounded border-light-outline opacity-40"></td>
+                      <td class="py-2 px-2 text-center"><input id="rx-approve-cb" type="checkbox" checked aria-label="Prescriptions Approve" class="rounded border-light-outline text-light-primary"></td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-2 font-label text-label-md">Administration</td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" aria-label="Administration View" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" aria-label="Administration Create" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" aria-label="Administration Edit" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" aria-label="Administration Delete" class="rounded border-light-outline text-light-primary"></td>
+                      <td class="py-2 px-2 text-center"><input type="checkbox" aria-label="Administration Approve" class="rounded border-light-outline text-light-primary"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-light-outline-variant">
+                <span id="role-responsibility-note" class="font-body text-body-sm text-light-on-surface-variant">Doctor: Patient consultation and clinical records.</span>
+                <button id="save-permissions-btn" type="button" class="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container whitespace-nowrap">Save Role Permissions</button>
+              </div>
+            </section>
+
+            <!-- Right Column: Selected User Profile + Security & Audit Logs -->
+            <div class="xl:col-span-5 flex flex-col gap-gutter-md">
+
+              <!-- User Profile & Account Details -->
+              <aside aria-label="Selected User Account Details" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-3 shadow-sm">
+                <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-2">
+                  <div class="flex items-center gap-2.5">
+                    <span id="detail-avatar" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">EV</span>
+                    <div>
+                      <h2 id="detail-name" class="font-title text-label-lg text-light-on-surface">Dr. Elena Vance</h2>
+                      <p id="detail-role-dept" class="font-body text-body-sm text-light-on-surface-variant">Doctor · Cardiology</p>
+                    </div>
+                  </div>
+                  <span id="detail-status-badge" class="px-2 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm shrink-0">Active</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 font-body text-body-sm">
+                  <div class="rounded bg-light-surface-container-low p-2">
+                    <span class="block text-light-on-surface-variant">Employee ID</span>
+                    <span id="detail-emp" class="font-label text-label-md tabular-nums">EMP-2041</span>
+                  </div>
+                  <div class="rounded bg-light-surface-container-low p-2">
+                    <span class="block text-light-on-surface-variant">Joined</span>
+                    <span id="detail-joined" class="font-label text-label-md tabular-nums">2023-04-12</span>
+                  </div>
+                  <div class="col-span-2 rounded bg-light-surface-container-low p-2">
+                    <span class="block text-light-on-surface-variant">Last Login &amp; Email</span>
+                    <span id="detail-login" class="font-label text-label-sm tabular-nums">e.vance@medvex.org · Dec 03, 2026 · 09:42 AM</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button id="detail-edit-btn" type="button" class="px-2.5 py-1.5 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap">Edit User</button>
+                  <button id="detail-reset-access-btn" type="button" class="px-2.5 py-1.5 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap">Reset Access</button>
+                  <button id="detail-deactivate-btn" type="button" class="px-2.5 py-1.5 rounded bg-light-error-container text-light-on-error-container font-label text-label-sm hover:opacity-90 whitespace-nowrap">Deactivate Account</button>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Passwords are encrypted and never visible to administrators.</p>
+              </aside>
+
+              <!-- Security & Audit Logs -->
+              <section aria-label="Security and Audit Logs" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-2.5 shadow-sm">
+                <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
+                  <h2 class="font-title text-label-lg text-light-on-surface">Security &amp; Audit Logs</h2>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Immutable</span>
+                </div>
+                <ul id="audit-log-list" class="flex flex-col gap-2 font-body text-body-sm">
+                  <li class="rounded bg-light-surface-container-low p-2.5 flex flex-col gap-0.5">
+                    <div class="flex justify-between gap-2">
+                      <strong class="font-label text-label-sm text-light-on-surface">Account Suspended: Jordan Reed</strong>
+                      <span class="tabular-nums text-light-on-surface-variant">Nov 29, 11:20 AM</span>
+                    </div>
+                    <span class="text-light-on-surface-variant">By Marcus Sterling (System Admin)</span>
+                  </li>
+                  <li class="rounded bg-light-surface-container-low p-2.5 flex flex-col gap-0.5">
+                    <div class="flex justify-between gap-2">
+                      <strong class="font-label text-label-sm text-light-on-surface">Invitation Sent: Dr. Samir Patel</strong>
+                      <span class="tabular-nums text-light-on-surface-variant">Dec 01, 09:05 AM</span>
+                    </div>
+                    <span class="text-light-on-surface-variant">By Marcus Sterling (System Admin)</span>
+                  </li>
+                  <li class="rounded bg-light-surface-container-low p-2.5 flex flex-col gap-0.5">
+                    <div class="flex justify-between gap-2">
+                      <strong class="font-label text-label-sm text-light-on-surface">Login Verified: Dr. Elena Vance</strong>
+                      <span class="tabular-nums text-light-on-surface-variant">Dec 03, 09:42 AM</span>
+                    </div>
+                    <span class="text-light-on-surface-variant">SSO + MFA · Cardiology Terminal</span>
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit User Modal -->
+  <div id="user-form-modal" class="hidden fixed inset-0 z-40 bg-light-scrim/40 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="user-modal-title">
+    <div class="w-full max-w-lg rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-lg flex flex-col gap-3 max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
+        <h2 id="user-modal-title" class="font-title text-title-md text-light-on-surface">Add New User</h2>
+        <button id="close-user-modal" type="button" aria-label="Close user form" class="text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">Close</button>
+      </div>
+      <form id="user-modal-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-body text-body-sm">
+        <div class="sm:col-span-2">
+          <label for="form-full-name" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Full Name *</label>
+          <input id="form-full-name" type="text" required placeholder="e.g., Dr. Priya Nair" class="w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low focus:bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        </div>
+        <div>
+          <label for="form-email" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Email Address *</label>
+          <input id="form-email" type="email" required placeholder="name@medvex.org" class="w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low focus:bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        </div>
+        <div>
+          <label for="form-phone" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Phone Number</label>
+          <input id="form-phone" type="tel" placeholder="+1 (555) 000-0000" class="w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low focus:bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        </div>
+        <div>
+          <label for="form-emp-id" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Employee ID</label>
+          <input id="form-emp-id" type="text" placeholder="EMP-2401" class="w-full px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low focus:bg-light-surface-container-lowest focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        </div>
+        <div>
+          <label for="form-dept" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Department</label>
+          <select id="form-dept" class="w-full px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <option>Cardiology</option>
+            <option>Emergency</option>
+            <option>Administration</option>
+            <option>Pharmacy</option>
+            <option>Laboratory</option>
+          </select>
+        </div>
+        <div>
+          <label for="form-role" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Assigned Role *</label>
+          <select id="form-role" class="w-full px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <option>Doctor</option>
+            <option>Nurse</option>
+            <option>Hospital Administrator</option>
+            <option>System Administrator</option>
+            <option>Receptionist</option>
+            <option>Pharmacist</option>
+            <option>Lab Technician</option>
+            <option>Patient</option>
+          </select>
+        </div>
+        <div>
+          <label for="form-invite-method" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Invitation Method</label>
+          <select id="form-invite-method" class="w-full px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <option>Secure Email Activation Link</option>
+            <option>Hospital SSO Provisioning</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2 flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+          <button id="cancel-user-modal" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low">Cancel</button>
+          <button type="submit" class="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Send Invitation &amp; Create User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog (Deactivate / Sensitive Changes) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-40 bg-light-scrim/40 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="w-full max-w-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-lg flex flex-col gap-3">
+      <h2 id="confirm-modal-title" class="font-title text-title-md text-light-on-surface">Confirm Account Action</h2>
+      <p id="confirm-modal-msg" class="font-body text-body-sm text-light-on-surface-variant">Are you sure you want to proceed? This administrative change will be recorded in the audit log.</p>
+      <div class="flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+        <button id="cancel-confirm-btn" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low">Cancel</button>
+        <button id="accept-confirm-btn" type="button" class="px-3.5 py-1.5 rounded bg-light-error text-light-on-error font-label text-label-md hover:opacity-90">Confirm &amp; Log</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar-nav');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const mobileOpenBtn = document.getElementById('mobile-sidebar-open-btn');
+      const toggleBtn = document.getElementById('sidebar-toggle-btn');
+      const toggleIcon = document.getElementById('sidebar-toggle-icon');
+
+      if (mobileOpenBtn && sidebar && backdrop) {
+        mobileOpenBtn.addEventListener('click', () => {
+          const isOpen = !sidebar.classList.contains('-translate-x-full');
+          sidebar.classList.toggle('-translate-x-full', isOpen);
+          backdrop.classList.toggle('hidden', isOpen);
+        });
+        backdrop.addEventListener('click', () => {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.classList.add('hidden');
+        });
+      }
+
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', () => {
+          const collapsed = sidebar.classList.toggle('w-64');
+          sidebar.classList.toggle('w-20', collapsed);
+          sidebar.querySelectorAll('.sidebar-label').forEach((el) => el.classList.toggle('hidden', collapsed));
+          if (toggleIcon) toggleIcon.textContent = collapsed ? 'menu' : 'menu_open';
+        });
+      }
+
+      // View state switcher
+      const stateSelect = document.getElementById('view-state-select');
+      const workspace = document.getElementById('user-mgmt-workspace');
+      const loadingView = document.getElementById('state-loading-view');
+      const emptyView = document.getElementById('state-empty-view');
+      const errorView = document.getElementById('state-error-view');
+
+      function setViewState(st) {
+        workspace.classList.toggle('hidden', st !== 'default');
+        loadingView.classList.toggle('hidden', st !== 'loading');
+        emptyView.classList.toggle('hidden', st !== 'empty');
+        errorView.classList.toggle('hidden', st !== 'error');
+      }
+      stateSelect.addEventListener('change', (e) => setViewState(e.target.value));
+      document.getElementById('empty-reset-btn').addEventListener('click', () => { stateSelect.value = 'default'; setViewState('default'); });
+      document.getElementById('error-retry-btn').addEventListener('click', () => { stateSelect.value = 'default'; setViewState('default'); });
+
+      // Toast & Audit Log helper
+      const toast = document.getElementById('status-toast');
+      const toastText = document.getElementById('status-toast-text');
+      const auditList = document.getElementById('audit-log-list');
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+      }
+      function prependAudit(title) {
+        const li = document.createElement('li');
+        li.className = 'rounded bg-light-surface-container-low p-2.5 flex flex-col gap-0.5';
+        li.innerHTML = `<div class="flex justify-between gap-2"><strong class="font-label text-label-sm text-light-on-surface">${title}</strong><span class="tabular-nums text-light-on-surface-variant">Just now</span></div><span class="text-light-on-surface-variant">By Marcus Sterling (System Admin)</span>`;
+        auditList.prepend(li);
+      }
+      document.getElementById('close-toast-btn').addEventListener('click', () => toast.classList.add('hidden'));
+
+      // Filtering
+      const searchInput = document.getElementById('user-search-input');
+      const filterRole = document.getElementById('filter-role');
+      const filterStatus = document.getElementById('filter-status');
+      const filterDept = document.getElementById('filter-dept');
+      const rows = document.querySelectorAll('#users-tbody tr');
+
+      function filterUsers() {
+        const q = (searchInput.value || '').toLowerCase();
+        const r = filterRole.value;
+        const s = filterStatus.value;
+        const d = filterDept.value;
+        let visible = 0;
+        rows.forEach((tr) => {
+          const textMatch = (tr.dataset.name + ' ' + tr.dataset.email + ' ' + tr.dataset.emp + ' ' + tr.dataset.phone).toLowerCase().includes(q);
+          const match = textMatch && (r === 'all' || tr.dataset.role === r) && (s === 'all' || tr.dataset.status === s) && (d === 'all' || tr.dataset.dept === d);
+          tr.classList.toggle('hidden', !match);
+          if (match) visible++;
+        });
+        document.getElementById('user-pagination-label').textContent = `Showing ${visible} of 184 accounts`;
+      }
+      document.getElementById('apply-filters-btn').addEventListener('click', filterUsers);
+      searchInput.addEventListener('input', filterUsers);
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        searchInput.value = '';
+        filterRole.value = 'all';
+        filterStatus.value = 'all';
+        filterDept.value = 'all';
+        filterUsers();
+      });
+
+      // Bulk selection
+      const selectAll = document.getElementById('select-all-users');
+      const bulkBar = document.getElementById('bulk-action-bar');
+      const bulkText = document.getElementById('bulk-count-text');
+      const rowCbs = document.querySelectorAll('.user-row-cb');
+      function updateBulk() {
+        const count = Array.from(rowCbs).filter((cb) => cb.checked).length;
+        bulkBar.classList.toggle('hidden', count === 0);
+        bulkText.textContent = `${count} user${count === 1 ? '' : 's'} selected`;
+      }
+      selectAll.addEventListener('change', () => {
+        rowCbs.forEach((cb) => { cb.checked = selectAll.checked; });
+        updateBulk();
+      });
+      rowCbs.forEach((cb) => cb.addEventListener('change', updateBulk));
+
+      // User detail panel population
+      document.querySelectorAll('.view-user-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tr = btn.closest('tr') || document.querySelector(`tr[data-uid="${btn.dataset.uid}"]`);
+          if (!tr) return;
+          document.getElementById('detail-name').textContent = tr.dataset.name;
+          document.getElementById('detail-role-dept').textContent = `${tr.dataset.role} · ${tr.dataset.dept}`;
+          document.getElementById('detail-emp').textContent = tr.dataset.emp;
+          document.getElementById('detail-joined').textContent = tr.dataset.joined;
+          document.getElementById('detail-login').textContent = `${tr.dataset.email} · ${tr.dataset.login}`;
+          document.getElementById('detail-status-badge').textContent = tr.dataset.status;
+          const initials = tr.dataset.name.replace('Dr. ', '').split(' ').map((n) => n[0]).join('').slice(0, 2);
+          document.getElementById('detail-avatar').textContent = initials;
+        });
+      });
+
+      // Add / Edit User Modal
+      const userModal = document.getElementById('user-form-modal');
+      document.getElementById('add-user-btn').addEventListener('click', () => {
+        document.getElementById('user-modal-title').textContent = 'Add New User';
+        userModal.classList.remove('hidden');
+      });
+      document.querySelectorAll('.edit-user-btn, #detail-edit-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('user-modal-title').textContent = 'Edit User Account';
+          userModal.classList.remove('hidden');
+        });
+      });
+      document.getElementById('close-user-modal').addEventListener('click', () => userModal.classList.add('hidden'));
+      document.getElementById('cancel-user-modal').addEventListener('click', () => userModal.classList.add('hidden'));
+      document.getElementById('user-modal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('form-full-name').value || 'New Staff Member';
+        userModal.classList.add('hidden');
+        showToast(`Secure activation invitation sent to ${name}.`);
+        prependAudit(`Invitation Sent: ${name}`);
+      });
+
+      // Confirmation modal for sensitive actions
+      const confirmModal = document.getElementById('confirm-modal');
+      let pendingActionLabel = 'Account Status Updated';
+      document.getElementById('detail-deactivate-btn').addEventListener('click', () => {
+        const name = document.getElementById('detail-name').textContent;
+        pendingActionLabel = `Account Deactivated: ${name}`;
+        document.getElementById('confirm-modal-msg').textContent = `Deactivate ${name}'s account? Active sessions will be revoked immediately and logged.`;
+        confirmModal.classList.remove('hidden');
+      });
+      document.getElementById('bulk-deactivate-btn').addEventListener('click', () => {
+        pendingActionLabel = 'Bulk Account Deactivation';
+        document.getElementById('confirm-modal-msg').textContent = 'Deactivate all selected user accounts? This will be recorded in the security audit log.';
+        confirmModal.classList.remove('hidden');
+      });
+      document.getElementById('cancel-confirm-btn').addEventListener('click', () => confirmModal.classList.add('hidden'));
+      document.getElementById('accept-confirm-btn').addEventListener('click', () => {
+        confirmModal.classList.add('hidden');
+        showToast(`${pendingActionLabel} and recorded in audit log.`);
+        prependAudit(pendingActionLabel);
+      });
+
+      // Role Permission Matrix least-privilege enforcement
+      const matrixRole = document.getElementById('matrix-role-select');
+      const roleNote = document.getElementById('role-responsibility-note');
+      const clinApprove = document.getElementById('clinical-approve-cb');
+      const rxApprove = document.getElementById('rx-approve-cb');
+      const roleNotes = {
+        'System Administrator': ['System Administrator: Overall system administration. Clinical approval restricted.', false],
+        'Hospital Administrator': ['Hospital Administrator: Hospital operations management. Clinical approval restricted.', false],
+        'Doctor': ['Doctor: Patient consultation and clinical records.', true],
+        'Nurse': ['Nurse: Nursing workflows and patient care records. Final prescription approval restricted.', false],
+        'Receptionist': ['Receptionist: Patient registration and appointments.', false],
+        'Pharmacist': ['Pharmacist: Pharmacy and medication workflows.', true],
+        'Lab Technician': ['Lab Technician: Laboratory operations and results.', false],
+        'Patient': ['Patient: Access to permitted personal health information only.', false]
+      };
+      matrixRole.addEventListener('change', (e) => {
+        const [note, canApproveClin] = roleNotes[e.target.value];
+        roleNote.textContent = note;
+        clinApprove.checked = canApproveClin && e.target.value === 'Doctor';
+        clinApprove.disabled = e.target.value !== 'Doctor';
+        rxApprove.checked = canApproveClin;
+        rxApprove.disabled = !canApproveClin;
+      });
+      document.getElementById('save-permissions-btn').addEventListener('click', () => {
+        showToast(`Permissions updated for ${matrixRole.value}.`);
+        prependAudit(`Permissions Updated: ${matrixRole.value}`);
+      });
+
+      document.getElementById('detail-reset-access-btn').addEventListener('click', () => {
+        const name = document.getElementById('detail-name').textContent;
+        showToast(`Secure access reset link sent to ${name}.`);
+        prependAudit(`Access Reset Triggered: ${name}`);
+      });
+      document.getElementById('export-users-btn').addEventListener('click', () => {
+        showToast('User directory exported (passwords and sensitive fields excluded).');
+      });
+      document.getElementById('bulk-invite-btn').addEventListener('click', () => {
+        showToast('Activation invitations resent to selected pending users.');
+      });
+    })();
+  </script>
+
+
+</body></html>
