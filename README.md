@@ -2,6 +2,8 @@
 
 MEDVEX is a healthcare information management application for connected clinical and hospital operations. It combines a React and TypeScript interface with an Express server and an optional Gemini-powered clinical assistant.
 
+**Live application:** [medvex-sand.vercel.app](https://medvex-sand.vercel.app/)
+
 ## Features
 
 - Patient records and clinical workflows
